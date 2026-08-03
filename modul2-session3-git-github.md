@@ -41,15 +41,17 @@ By the end of this session, you will be able to:
 
 | Block | Content | Duration |
 |---|---|---|
-| Kickoff | Advanced framing, agenda, goals | 10 min |
-| Why Git + mental model | Chaos, time machine, three zones, branches | 30 min |
-| Practice: CLI + editor | Install verify (skip if ready), add → commit → push | 30 min |
+| Kickoff | Agenda, goals, trainer intro | 10 min |
+| Why Git + mental model | Chaos, time machine, AI framing, three zones, branches | 30 min |
+| Practice: CLI + editor | Install verify (skip if ready), first commit, editor / GitLens | 30 min |
 | **Break** | | **15 min** |
-| GitHub, Issues, PRs | Remote, README, Issues, protected main | 20 min |
-| Practice: branch → PR | Feature branch → PR → review | 30 min |
+| GitHub · sync · Issues | Remote, push practice, README / `.gitignore`, Issues, SSH | 20 min |
+| Practice: PR + conflicts | Branch → PR → merge · intentional conflict · protect main (stretch) | 30 min |
 | **Break** | | **15 min** |
-| Lab + advanced | Conflict lab, CI, AI tools, stretch | 28 min |
+| Lab · CI · AI tools | Lab overview, CI/CD, vibe-coder Git hygiene | 28 min |
 | Wrap-up | Homework + Q&A | 2 min |
+
+**Optional bonus (after wrap-up):** secret-leak triage — rotate first, then history cleanup.
 
 ---
 
