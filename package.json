@@ -1,0 +1,11 @@
+{
+  "name": "dl-mastering-git-github",
+  "private": true,
+  "scripts": {
+    "start": "serve . -p 1337",
+    "dev": "serve . -p 1337"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
