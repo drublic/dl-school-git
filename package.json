@@ -1,5 +1,5 @@
 {
-  "name": "dl-mastering-git-github",
+  "name": "dl-git-github-versionskontrolle",
   "private": true,
   "scripts": {
     "start": "serve . -p 1337",
