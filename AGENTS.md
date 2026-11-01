@@ -1,0 +1,25 @@
+# DL Git workshop
+
+Reveal.js deck for Digitale Leute School · New Batch 10/2026 · Git & GitHub.
+
+## Git
+
+- Never commit or push directly to `main`.
+- Always start from a fresh branch: `git switch -c agent/<short-topic>`.
+- Review with `git status` and `git diff` before staging.
+- Stage selectively (`git add -p` or named paths). No blind “commit all.”
+- Prefer small commits with clear messages (`feat:` / `fix:` / `docs:` / `chore:`).
+- Never commit secrets, `.env`, credentials, or API keys. Keep them out via `.gitignore`.
+- Do not use `--no-verify`, force-push to shared branches, or rewrite published history unless a human explicitly asks.
+- Respect pre-commit / pre-push hooks when present; fix failures instead of skipping hooks.
+- After finishing: leave a clean working tree, or clearly say what is still WIP.
+- Open a PR for reviewable work; link Issues with `Fixes #n` when relevant.
+- For this workshop’s live practices, prefer the participant handout repo `git-warmup` (or `lab/messy-app` for the recovery lab). Do not invent a new demo repo unless asked.
+
+## Repo map
+
+- `index.html` — English deck (source of truth for New Batch 10/2026)
+- `legacy/` — previous bilingual EN↔DE deck
+- `handout.md` — pre-work for participants
+- `lab/` — messy-repo lab script + README
+- `images/` — slide assets and logos

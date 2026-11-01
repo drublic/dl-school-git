@@ -63,8 +63,8 @@
   ].join(",");
 
   var TAG_LABELS = {
-    en: { repeat: "Repeat" },
-    de: { repeat: "Repeat" },
+    en: { repeat: "Repeat", bonus: "Bonus" },
+    de: { repeat: "Repeat", bonus: "Bonus" },
   };
 
   var FOOTER = {
@@ -223,8 +223,10 @@
   function updateSlideTags(lang) {
     var labels = TAG_LABELS[lang] || TAG_LABELS.en;
     document.querySelectorAll(".slide-tag").forEach(function (el) {
-      if (el.classList.contains("slide-tag-repeat"))
-        el.textContent = labels.repeat;
+      Object.keys(labels).forEach(function (key) {
+        if (el.classList.contains("slide-tag-" + key))
+          el.textContent = labels[key];
+      });
     });
   }
 

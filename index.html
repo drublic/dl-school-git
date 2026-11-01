@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>
-      Git &amp; GitHub: Versionskontrolle &amp; Kollaboration | Vibe Coding Bootcamp · Module 2 · Session 3 | DL School
+      Git &amp; GitHub · New Batch 10/2026 AI Software Engineering | DL School
     </title>
 <link href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" rel="stylesheet"/>
@@ -275,11 +275,12 @@
 
       /* Language switch — next to slide navigator */
       #lang-switch {
+        display: none !important; /* EN-only New Batch 10/2026; DE deck: legacy/ */
         position: fixed;
         left: 50px;
         bottom: 14px;
         z-index: 40;
-        display: inline-flex;
+        /* display: inline-flex; */
         gap: 2px;
         padding: 3px;
         background: rgba(0, 0, 0, 0.06);
@@ -456,121 +457,93 @@
         margin-bottom: 0;
       }
 
-      .agenda-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 300px;
-        column-gap: 48px;
-        align-items: start;
-        margin-top: 12px;
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-      }
-      .agenda-pillars {
+      .agenda-timeline {
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
-        gap: 32px;
-        padding: 4px 0 0;
-        min-width: 0;
+        gap: 10px;
+        margin-top: 14px;
+        flex: 1;
+        min-height: 0;
+        max-width: 920px;
       }
-      .agenda-pillar {
+      .agenda-act {
         display: flex;
-        align-items: center;
-        gap: 20px;
+        align-items: stretch;
+        gap: 18px;
+        padding: 16px 20px;
+        background: #f7f8fa;
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
         min-width: 0;
       }
-      /* Staircase bars — grow right, like the bootcamp template */
-      .agenda-pillar:nth-child(1) .agenda-num {
-        width: 140px;
-      }
-      .agenda-pillar:nth-child(2) .agenda-num {
-        width: 220px;
-      }
-      .agenda-pillar:nth-child(3) .agenda-num {
-        width: 300px;
-      }
-      .agenda-num {
-        background: var(--color-agenda-blue);
-        color: #fff;
-        font-size: 26px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        border-radius: 12px;
-        height: 56px;
-        padding: 0 28px;
+      .agenda-act-num {
+        flex-shrink: 0;
+        width: 52px;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
-        box-sizing: border-box;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--color-agenda-blue);
+        line-height: 1;
       }
-      .agenda-pillar-copy {
-        min-width: 0;
+      .agenda-act-body {
         flex: 1;
+        min-width: 0;
       }
-      .agenda-pillar-title {
-        font-size: 24px;
+      .agenda-act-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .agenda-act-title {
+        font-size: 22px;
         font-weight: 700;
         color: var(--color-black);
         line-height: 1.2;
-        margin: 0 0 4px 0;
-      }
-      .agenda-pillar-sub {
-        font-size: 15px;
-        font-weight: 400;
-        color: var(--color-gray-muted);
-        line-height: 1.35;
         margin: 0;
       }
-      .agenda-timing {
-        width: 300px;
-        border: 1px solid #d8d8d8;
-        border-radius: 2px;
-        overflow: hidden;
-        background: #fff;
-        align-self: start;
-        margin-top: 4px;
-      }
-      .agenda-timing table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-        font-size: 13px;
-        line-height: 1.3;
-      }
-      .agenda-timing td {
-        padding: 11px 14px;
-        border-bottom: 1px solid #e6e6e6;
-        color: var(--color-accent-1);
-        vertical-align: middle;
-      }
-      .agenda-timing td:first-child {
-        width: 62%;
-        padding-right: 8px;
-      }
-      .agenda-timing tr:last-child td {
-        border-bottom: none;
-      }
-      .agenda-timing td:last-child {
-        text-align: right;
-        white-space: nowrap;
-        color: var(--color-gray-muted);
+      .agenda-act-time {
+        flex-shrink: 0;
+        font-size: 14px;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
-        font-size: 12.5px;
+        color: var(--color-agenda-blue);
+        letter-spacing: 0.01em;
       }
-      .agenda-timing .break td {
-        font-style: italic;
+      .agenda-act-sub {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--color-gray-text);
+        line-height: 1.35;
+      }
+      .agenda-act-blocks {
+        margin-top: 8px;
+        font-size: 13.5px;
+        font-weight: 500;
         color: var(--color-gray-muted);
+        line-height: 1.35;
       }
-
-      .agenda-title {
-        font-size: 44px;
-        font-weight: 800;
-        color: var(--color-black);
-        margin: 0 0 8px 0;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
+      .agenda-break {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 8px;
+        color: var(--color-gray-muted);
+        font-size: 13px;
+        font-style: italic;
+      }
+      .agenda-break::before,
+      .agenda-break::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--color-border);
+      }
+      .agenda-break span {
+        flex-shrink: 0;
       }
 
       .goals-title {
@@ -618,8 +591,8 @@
         overflow: hidden;
       }
       .speaker-slide > .dl-header {
-        margin-bottom: 28px;
-        padding-bottom: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 10px;
       }
       .speaker-layout {
         display: grid;
@@ -630,12 +603,20 @@
         min-height: 0;
         width: 100%;
       }
+      .speaker-layout--story {
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.78fr);
+        column-gap: 36px;
+        align-items: stretch;
+      }
       .speaker-copy {
         min-width: 0;
-        max-width: 680px;
+        max-width: 720px;
         display: flex;
         flex-direction: column;
         gap: 0;
+      }
+      .speaker-copy > .eyebrow {
+        margin-bottom: 6px;
       }
       .speaker-copy h2 {
         font-size: 36px;
@@ -649,21 +630,21 @@
         font-size: 13.5px;
         font-weight: 600;
         color: var(--color-primary);
-        margin: 0 0 22px 0;
+        margin: 0 0 14px 0;
         line-height: 1.35;
       }
       .speaker-lead {
         font-size: 13.5px;
-        line-height: 1.5;
+        line-height: 1.4;
         color: var(--color-gray-text);
-        margin: 0 0 20px 0;
+        margin: 0 0 12px 0;
         max-width: 560px;
       }
       .speaker-focus {
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin: 4px 0 24px 0;
+        margin: 0 0 14px 0;
       }
       .speaker-focus span {
         font-size: 11px;
@@ -675,58 +656,149 @@
         padding: 5px 10px;
         line-height: 1.2;
       }
-      .speaker-bio-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin: 0 0 20px;
-      }
-      .speaker-bio-list .goals-item {
-        font-size: 13px;
-        line-height: 1.4;
-        gap: 10px;
-      }
-      .speaker-bio-list .goals-item .check {
-        margin-top: 3px;
-        width: 11px;
-        height: 11px;
-      }
       .speaker-contact {
         font-size: 13px;
         color: var(--color-gray-text);
-        margin: 0;
+        margin: auto 0 0;
         line-height: 1.45;
-        padding-top: 2px;
+        padding-top: 16px;
       }
       .speaker-contact .sep {
         margin: 0 6px;
         color: var(--color-border);
       }
-      .speaker-card {
-        background: #fff;
-        border-radius: 14px;
-        box-shadow:
-          0 0 0 1px rgba(94, 149, 255, 0.08),
-          0 10px 28px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        width: 290px;
-        flex-shrink: 0;
-        justify-self: end;
-      }
-      .speaker-card-photo {
+
+      /* Speaker · career timeline + logos */
+      .timeline {
+        --dot-size: 12px;
+        --dot-col: 16px;
+        --line-w: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 2px;
         position: relative;
-        background: #e11d2e;
-        height: 220px;
-        overflow: hidden;
       }
-      .speaker-card-photo > img.speaker-photo {
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: calc((var(--dot-col) - var(--line-w)) / 2);
+        top: 8px;
+        bottom: 8px;
+        width: var(--line-w);
+        background: var(--color-border);
+      }
+      .timeline-item {
+        display: grid;
+        grid-template-columns: var(--dot-col) 88px 1fr;
+        gap: 12px 14px;
+        align-items: start;
+        padding: 10px 0;
+        position: relative;
+      }
+      .timeline-with-logos .timeline-item {
+        grid-template-columns: var(--dot-col) 78px minmax(0, 1fr) 150px;
+        align-items: center;
+      }
+      .timeline-compact .timeline-item {
+        padding: 9px 0;
+      }
+      .timeline-dot {
+        width: var(--dot-size);
+        height: var(--dot-size);
+        box-sizing: border-box;
+        border-radius: 50%;
+        background: var(--color-primary);
+        border: 2px solid var(--color-white);
+        box-shadow: 0 0 0 2px var(--color-primary);
+        margin-top: 3px;
+        justify-self: center;
+        z-index: 1;
+      }
+      .timeline-item:last-child .timeline-dot {
+        background: var(--color-primary-dark);
+        box-shadow: 0 0 0 2px var(--color-primary-dark);
+      }
+      .timeline-year {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--color-primary);
+        padding-top: 2px;
+        letter-spacing: -0.01em;
+      }
+      .timeline-body > strong {
+        display: block;
+        font-size: 13.5px;
+        margin-bottom: 2px;
+        line-height: 1.25;
+        color: var(--color-black);
+      }
+      .timeline-meta {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-gray-text);
+        line-height: 1.35;
+      }
+      .timeline-logos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        min-height: 32px;
+      }
+      .logo-mark {
+        display: block;
+        height: 28px;
+        width: auto;
+        max-width: 56px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      .logo-mark-wide {
+        height: 22px;
+        max-width: 88px;
+      }
+      .timeline-logos .logo-mark[src$="n-plus.svg"],
+      .timeline-logos .logo-mark[src$="dl-school.svg"],
+      .timeline-logos .logo-mark[src$="axa.svg"] {
+        height: 32px;
+        max-width: 32px;
+        border-radius: 7px;
+      }
+
+      /* Speaker · portrait */
+      .speaker-visual {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        justify-self: end;
+        align-self: stretch;
+        width: 100%;
+        max-width: 300px;
+      }
+      .speaker-portrait {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #e11d2e;
+        box-shadow: var(--shadow-strong);
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+      }
+      .speaker-portrait-photo {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 18%;
+        object-position: center 14%;
         display: block;
       }
-      .speaker-card-badge {
+      .speaker-portrait-badge {
         position: absolute;
         left: 12px;
         bottom: 12px;
@@ -738,50 +810,6 @@
         object-fit: contain;
         z-index: 2;
       }
-      .speaker-card-body {
-        padding: 12px 14px 14px;
-      }
-      .speaker-card-body .name {
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--color-black);
-        margin-bottom: 3px;
-        line-height: 1.2;
-      }
-      .speaker-card-body .role {
-        font-size: 11.5px;
-        line-height: 1.4;
-        color: var(--color-gray-text);
-        margin-bottom: 10px;
-      }
-      .speaker-card-companies {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        margin-bottom: 10px;
-      }
-      .speaker-card-companies span {
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--color-primary);
-        background: rgba(94, 149, 255, 0.1);
-        border: 1px solid rgba(94, 149, 255, 0.28);
-        border-radius: var(--radius-pill);
-        padding: 4px 10px;
-        line-height: 1.2;
-      }
-      .speaker-card-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 14px;
-      }
-      .speaker-card-link {
-        display: inline-block;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--color-link-blue);
-        text-decoration: underline;
-      }
       a.link-blue {
         color: var(--color-link-blue);
         text-decoration: underline;
@@ -791,7 +819,7 @@
       /* Slide footer credit — CSS only (do NOT set position on <section>;
        Reveal needs position:absolute on slides) */
       .reveal .slides > section::after {
-        content: var(--dl-slide-footer, "DL School · Vibe Coding · Module 2 · Session 3");
+        content: var(--dl-slide-footer, "DL School · New Batch 10/2026 · Git & GitHub");
         position: absolute;
         left: 56px;
         bottom: 18px;
@@ -1326,6 +1354,46 @@
       }
 
       /* ─── Chips ──────────────────────────────────────────── */
+      .story-logos {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        justify-content: flex-start;
+        gap: 20px 28px;
+        margin-top: 8px;
+        width: 100%;
+        max-width: none;
+      }
+      .story-logo {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1 1 0;
+      }
+      .story-logo img {
+        display: block;
+        height: 72px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .story-logo-wide img {
+        height: 52px;
+        max-width: 100%;
+      }
+      .story-logo figcaption {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--color-gray-text);
+        text-align: center;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
       .chips-row {
         display: flex;
         flex-wrap: wrap;
@@ -2009,17 +2077,17 @@
 </div>
 <div class="title-layout">
 <div class="title-copy">
-<span class="eyebrow">Vibe Coding Bootcamp · Module 2 · Session 3</span>
+<span class="eyebrow">New Batch 10/2026 · AI Software Engineering</span>
 <h1 class="title-slide-h1">
-                  Git &amp; GitHub:<br/>Versionskontrolle &amp;
-                  Kollaboration.
+                  Git &amp; GitHub:<br/>Collaboration that
+                  scales.
                 </h1>
 <p class="title-lead">
-                  Why we manage source code, how Git fits everyday work — and
-                  how to keep AI-assisted changes reviewable.
+                  Branch · PR · rebase · worktrees, and keep AI-assisted
+                  changes reviewable. Pre-work: <code>handout.md</code>.
                 </p>
 <div class="chips-row">
-<span class="chip primary">Thu, 27 Aug 2026</span>
+<span class="chip primary">Tue, 3 Nov 2026 · 18:00–21:00 CET</span>
 <span class="chip">Hans Reinl</span>
 <span class="chip">3 hours · English</span>
 </div>
@@ -2063,6 +2131,8 @@
 </div>
 </div>
 </section>
+
+
 <!-- ══════════════════════════════════════════════════════
          SLIDE 2 — Introduction (Hans Reinl)
     ══════════════════════════════════════════════════════ -->
@@ -2075,83 +2145,74 @@
 <span class="dl-bottom">SCHOOL</span>
 </div>
 </div>
-<div class="speaker-layout">
+<div class="speaker-layout speaker-layout--story">
 <div class="speaker-copy">
+<span class="eyebrow">About</span>
 <h2>Hans Reinl</h2>
 <p class="speaker-role-line">
-                  AI-Native Systems Architect &amp; Engineering Advisor ·
-                  Cologne
+                  AI-Native Systems Architect &amp; Engineering Advisor · Founder of
+                  N+One · Cologne
                 </p>
 <p class="speaker-lead">
-                  I help engineering organizations move from legacy
-                  architectures to AI-native products — bridging high-scale
-                  platform engineering with the agentic future. 15+ years
-                  building web, media, and cloud platforms.
+                  I help teams ship AI into real products. Tonight: Git that
+                  keeps collaboration and AI-assisted changes reviewable.
                 </p>
 <div class="speaker-focus">
 <span>AI-Native Systems</span>
-<span>Agentic Engineering</span>
+<span>Agentic Workflows</span>
+<span>Next.js + AI SDK</span>
 <span>Engineering Leadership</span>
-<span>Conference Speaking</span>
 </div>
-<div class="speaker-bio-list">
-<div class="goals-item">
-<span class="check"></span><span>Ex <strong>VP Engineering</strong> at ProSiebenSat.1 /
-                      Joyn — 6 teams, 11M+ MAU streaming platform</span>
+<div class="timeline timeline-compact timeline-with-logos">
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-year">2013–20</div>
+<div class="timeline-body">
+<strong>Architect &amp; Engineering Manager</strong>
+<span class="timeline-meta">Independent · AXA, REWE digital, Vaillant</span>
 </div>
-<div class="goals-item">
-<span class="check"></span><span>Founder of <strong>N+One</strong> — AI coaching platform
-                      for cyclists</span>
-</div>
-<div class="goals-item">
-<span class="check"></span><span>Co-host of <strong>Working Draft</strong> since 2011 —
-                      weekly web engineering podcast</span>
-</div>
-<div class="goals-item">
-<span class="check"></span><span>Mentor at <strong>The Mentoring Club</strong> · talks at
-                      LeadDev, Front-Trends, and more</span>
+<div class="timeline-logos" aria-label="Mandate">
+<img class="logo-mark" src="images/logos/axa.svg" alt="AXA"/>
+<img class="logo-mark logo-mark-wide" src="images/logos/rewe.svg" alt="REWE"/>
 </div>
 </div>
-<div style="
-                    margin: 0 0 18px;
-                    padding: 12px 14px;
-                    background: rgba(94, 149, 255, 0.08);
-                    border-left: 3px solid var(--color-primary);
-                    border-radius: 4px;
-                    font-size: 13px;
-                    line-height: 1.45;
-                    color: var(--color-black);
-                  ">
-<strong>See you again later</strong> in this bootcamp —
-                  we’ll dig into AI-specific topics together then.
-                </div>
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-year">2021–25</div>
+<div class="timeline-body">
+<strong>VP Engineering · Joyn</strong>
+<span class="timeline-meta">ProSiebenSat.1 · 6 teams · 55 people · 11M+ MAU · AI practices
+                      in production</span>
+</div>
+<div class="timeline-logos" aria-label="Joyn">
+<img class="logo-mark logo-mark-wide" src="images/logos/joyn.svg" alt="Joyn"/>
+<img class="logo-mark logo-mark-wide" src="images/logos/p7s1.png" alt="ProSiebenSat.1"/>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-year">since 2025</div>
+<div class="timeline-body">
+<strong>AI Advisor · Founder N+One · Teaching</strong>
+<span class="timeline-meta">Consulting on AI engineering · Fractional CTO Fiberfone · DL
+                      School · Co-host Working Draft since 2011</span>
+</div>
+<div class="timeline-logos" aria-label="Current">
+<img class="logo-mark logo-mark-wide" src="images/logos/fiberfone.png" alt="Fiberfone"/>
+<img class="logo-mark" src="images/logos/n-plus.svg" alt="N+One"/>
+<img class="logo-mark" src="images/logos/dl-school.svg" alt="Digitale Leute School"/>
+</div>
+</div>
+</div>
 <p class="speaker-contact">
                   Questions? Chat here, or find me on
-                  <a class="link-blue" href="https://www.hansreinl.de/" rel="noopener" target="_blank">hansreinl.de</a><span class="sep">·</span><a class="link-blue" href="https://www.linkedin.com/in/hansreinl/" rel="noopener" target="_blank">LinkedIn</a><span class="sep">·</span><a class="link-blue" href="https://github.com/drublic" rel="noopener" target="_blank">GitHub</a>
+                  <a class="link-blue" href="https://www.hansreinl.de/" rel="noopener" target="_blank">hansreinl.de</a><span class="sep">·</span><a class="link-blue" href="https://www.linkedin.com/in/hreinl/" rel="noopener" target="_blank">LinkedIn</a><span class="sep">·</span><a class="link-blue" href="https://github.com/drublic" rel="noopener" target="_blank">GitHub</a>
 </p>
 </div>
-<aside class="speaker-card">
-<div class="speaker-card-photo">
-<img alt="Hans Reinl" class="speaker-photo" src="images/hans-reinl.jpg?v=me"/>
-<img alt="N+" class="speaker-card-badge" src="images/n-plus-badge.svg"/>
-</div>
-<div class="speaker-card-body">
-<div class="name">Hans Reinl</div>
-<div class="role">
-                    AI-Native Systems Architect &amp; Advisor. Previously VP Eng
-                    Joyn / ProSiebenSat.1 · Fractional CTO · AXA · REWE digital.
-                  </div>
-<div class="speaker-card-companies">
-<span>ProSiebenSat.1</span>
-<span>Joyn</span>
-<span>AXA</span>
-<span>REWE</span>
-<span>N+One</span>
-</div>
-<div class="speaker-card-links">
-<a class="speaker-card-link" href="https://www.hansreinl.de/" rel="noopener" target="_blank">hansreinl.de</a>
-<a class="speaker-card-link" href="https://www.hansreinl.de/resume" rel="noopener" target="_blank">Resume</a>
-</div>
+<aside class="speaker-visual">
+<div class="speaker-portrait">
+<img alt="Hans Reinl" class="speaker-portrait-photo" src="images/hans-reinl.jpg?v=me"/>
+<img alt="N+" class="speaker-portrait-badge" src="images/n-plus-badge.svg"/>
 </div>
 </aside>
 </div>
@@ -2163,7 +2224,7 @@
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
 <span class="eyebrow">Kickoff · room check</span>
-<h2>Quick Poll — Google Meet</h2>
+<h2>Quick Poll: Google Meet</h2>
 <p class="speaker-lead" style="
                 font-size: 16px;
                 line-height: 1.5;
@@ -2171,28 +2232,93 @@
                 max-width: 720px;
                 margin: 0 0 28px;
               ">
-              Poll runs in <strong style="color: var(--color-black)">Google Meet</strong>
-              — two questions only. No wrong answers; this helps us pace the room.
+              Poll runs in <strong style="color: var(--color-black)">Google Meet</strong>, two questions. Helps us know who already finished <code>handout.md</code>.
             </p>
 <div class="step-list" style="gap: 14px; max-width: 880px">
 <div class="step-item" style="padding: 20px 24px; gap: 20px">
 <span class="step-num">01</span>
 <div>
-<div class="step-text">Who has used Git before?</div>
+<div class="step-text">Can you push a commit to GitHub without help?</div>
 <div class="step-sub">
-                    Even once — cloning a repo, a commit in an editor, or
-                    watching someone else do it counts.
+                    If yes, you’re on the main path. If not, keep the handout
+                    open. We’ll pair you up.
                   </div>
 </div>
 </div>
 <div class="step-item" style="padding: 20px 24px; gap: 20px">
 <span class="step-num">02</span>
 <div>
-<div class="step-text">Who has opened a terminal / command line?</div>
+<div class="step-text">Have you opened a pull request before?</div>
 <div class="step-sub">
-                    We’ll go step by step. Asking “what does this mean?” is
-                    part of the session — not a distraction.
+                    Tonight goes past “first PR” into rebase, worktrees, and
+                    AI + Git hygiene.
                   </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 3 — Agenda
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<div class="dl-header">
+<img alt="DL" src="images/dl-school-logo-icon.svg"/>
+<div class="dl-header-text">
+<span class="dl-top">DIGITALE LEUTE</span>
+<span class="dl-bottom">SCHOOL</span>
+</div>
+</div>
+<span class="eyebrow">Tonight · 18:00–21:00</span>
+<h2>Agenda</h2>
+<p class="speaker-lead">
+              Short model · GitHub collaboration · rebase + worktrees ·
+              AI hygiene · messy-repo lab
+            </p>
+<div class="agenda-timeline">
+<div class="agenda-act">
+<div class="agenda-act-num">01</div>
+<div class="agenda-act-body">
+<div class="agenda-act-head">
+<div class="agenda-act-title">Why Git · Mental Model</div>
+<div class="agenda-act-time">~25 min</div>
+</div>
+<div class="agenda-act-sub">
+                      Short frame · three zones · branches (daily loop in handout)
+                    </div>
+<div class="agenda-act-blocks">Kickoff · model · then straight to GitHub</div>
+</div>
+</div>
+<div class="agenda-act">
+<div class="agenda-act-num">02</div>
+<div class="agenda-act-body">
+<div class="agenda-act-head">
+<div class="agenda-act-title">Collaborate · Rebase · Worktrees</div>
+<div class="agenda-act-time">~50 min</div>
+</div>
+<div class="agenda-act-sub">
+                      PRs · conflicts · rebase on purpose · two branches at once
+                    </div>
+<div class="agenda-act-blocks">GitHub · advanced block · one short break</div>
+</div>
+</div>
+<div class="agenda-break" aria-hidden="true">
+<span>Then AI + recovery lab</span>
+</div>
+<div class="agenda-act">
+<div class="agenda-act-num">03</div>
+<div class="agenda-act-body">
+<div class="agenda-act-head">
+<div class="agenda-act-title">AI + Git · Messy Lab</div>
+<div class="agenda-act-time">~40 min</div>
+</div>
+<div class="agenda-act-sub">
+                      Branch first · review diffs · future of source control ·
+                      recover a messy repo
+                    </div>
+<div class="agenda-act-blocks">Hygiene · lab · wrap-up</div>
 </div>
 </div>
 </div>
@@ -2210,105 +2336,36 @@
                 line-height: 1.5;
                 color: var(--color-gray-text);
                 max-width: 820px;
-                margin: 0;
+                margin: 0 0 36px;
               ">
-              I didn’t get in through a perfect résumé — I got in by
+              I didn’t get in through a perfect résumé. I got in by
               <strong style="color: var(--color-black)">showing up in public</strong>, learning Git, and letting open source open the door.
             </p>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 3 — Agenda
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top">
-<div class="dl-header">
-<img alt="DL" src="images/dl-school-logo-icon.svg"/>
-<div class="dl-header-text">
-<span class="dl-top">DIGITALE LEUTE</span>
-<span class="dl-bottom">SCHOOL</span>
-</div>
-</div>
-<h2 class="agenda-title">Agenda</h2>
-<div class="agenda-layout">
-<div class="agenda-pillars">
-<div class="agenda-pillar">
-<div class="agenda-num">01</div>
-<div class="agenda-pillar-copy">
-<div class="agenda-pillar-title">
-                      Why Git — Then the Model
-                    </div>
-<div class="agenda-pillar-sub">
-                      Frame · story · mental model · three zones
-                    </div>
-</div>
-</div>
-<div class="agenda-pillar">
-<div class="agenda-num">02</div>
-<div class="agenda-pillar-copy">
-<div class="agenda-pillar-title">
-                      Workflow to Production
-                    </div>
-<div class="agenda-pillar-sub">
-                      Terminal comfort · editor · GitHub · PRs
-                    </div>
-</div>
-</div>
-<div class="agenda-pillar">
-<div class="agenda-num">03</div>
-<div class="agenda-pillar-copy">
-<div class="agenda-pillar-title">
-                      Lab &amp; Stretch
-                    </div>
-<div class="agenda-pillar-sub">
-                      Lab · CI · AI tools · homework
-                    </div>
-</div>
-</div>
-</div>
-<div class="agenda-timing">
-<table>
-<tr>
-<td>Kickoff · poll · why Git</td>
-<td>0:00–0:20</td>
-</tr>
-<tr>
-<td>Mental model · zones</td>
-<td>0:20–0:40</td>
-</tr>
-<tr>
-<td>Practice: CLI + editor</td>
-<td>0:40–1:10</td>
-</tr>
-<tr class="break">
-<td>Break</td>
-<td>~15 min</td>
-</tr>
-<tr>
-<td>GitHub · sync · Issues</td>
-<td>1:25–1:45</td>
-</tr>
-<tr>
-<td>Practice: PR + conflicts</td>
-<td>1:45–2:15</td>
-</tr>
-<tr class="break">
-<td>Break</td>
-<td>~15 min</td>
-</tr>
-<tr>
-<td>Lab · CI · AI tools</td>
-<td>2:30–2:58</td>
-</tr>
-<tr>
-<td>Wrap-up &amp; homework</td>
-<td>2:58–3:00</td>
-</tr>
-</table>
-</div>
+<div class="story-logos" aria-label="Open source projects">
+<figure class="story-logo">
+<img alt="HTML5 Boilerplate" src="images/html5-boilerplate.svg"/>
+<figcaption>HTML5 Boilerplate</figcaption>
+</figure>
+<figure class="story-logo">
+<img alt="HTML5" src="images/html5-badge.svg"/>
+<figcaption>HTML5</figcaption>
+</figure>
+<figure class="story-logo story-logo-wide">
+<img alt="Modernizr" src="images/modernizr.svg"/>
+<figcaption>Modernizr</figcaption>
+</figure>
+<figure class="story-logo">
+<img alt="TYPO3" src="images/typo3.svg"/>
+<figcaption>TYPO3</figcaption>
+</figure>
+<figure class="story-logo story-logo-wide">
+<img alt="Working Draft" src="images/working-draft.svg"/>
+<figcaption>Working Draft</figcaption>
+</figure>
 </div>
 </div>
 </section>
+
 <!-- ══════════════════════════════════════════════════════
          SLIDE 4 — By the end of this session
     ══════════════════════════════════════════════════════ -->
@@ -2326,29 +2383,27 @@
             </h2>
 <div class="goals-checklist">
 <div class="goals-item">
-<span class="check"></span><span>Explain <strong>why we manage source code</strong> — alone
-                  and in a team — before any fancy command</span>
+<span class="check"></span><span>Run a solid <strong>branch → PR → review</strong> workflow
+                  and keep <code>main</code> protected</span>
 </div>
 <div class="goals-item">
-<span class="check"></span><span>Run the daily loop fluently:
-                  <strong>add → commit → push → pull</strong> (CLI +
-                  editor)</span>
+<span class="check"></span><span>Resolve <strong>merge conflicts</strong> and choose
+                  <strong>merge vs rebase</strong> on purpose</span>
 </div>
 <div class="goals-item">
-<span class="check"></span><span>Use <strong>GitHub</strong> for remotes, README, Issues, and
-                  reviewable PRs</span>
+<span class="check"></span><span><strong>Rebase</strong> a feature onto <code>main</code> and
+                  recover when it conflicts</span>
 </div>
 <div class="goals-item">
-<span class="check"></span><span>Keep <strong>main protected</strong> — feature branches,
-                  reviews, no direct commits</span>
+<span class="check"></span><span>Use <strong>git worktree</strong> to work two branches at
+                  once without stash gymnastics</span>
 </div>
 <div class="goals-item">
-<span class="check"></span><span>Resolve a <strong>merge conflict</strong> calmly (and know
-                  when to rebase vs merge)</span>
+<span class="check"></span><span>Keep <strong>AI-generated changes</strong> under Git control: branch first, diff, small commits</span>
 </div>
 <div class="goals-item">
-<span class="check"></span><span>Use <strong>Cursor / Claude Code</strong> with Git —
-                  branch first, commit small, never commit blind</span>
+<span class="check"></span><span>Recover a <strong>messy repo</strong> in the lab, not just
+                  make a first commit</span>
 </div>
 </div>
 </div>
@@ -2359,7 +2414,7 @@
 <section data-background-color="#ffffff">
 <div class="slide-inner section-break">
 <p class="section-break-kicker">
-              From the beginning — why manage source code at all
+              From the beginning: why manage source code at all
             </p>
 <h1 class="section-break-title">
               Why <span class="u">Version Control</span>?
@@ -2404,7 +2459,7 @@
 <div class="step-item">
 <span class="step-num">😱</span>
 <div>
-<div class="step-text">Feature deleted — no way back</div>
+<div class="step-text">Feature deleted, no way back</div>
 <div class="step-sub">
                         Ctrl+Z only gets you as far as the last save
                       </div>
@@ -2416,7 +2471,7 @@
 <div class="step-text">
                         Working together? Nearly impossible
                       </div>
-<div class="step-sub">Who changed what — and when?</div>
+<div class="step-sub">Who changed what, and when?</div>
 </div>
 </div>
 </div>
@@ -2436,7 +2491,7 @@
               ">
               Before any command: software is text that changes every day.
               <strong style="color: var(--color-black)">Version control</strong>
-              is how you keep those changes intentional — whether you build
+              is how you keep those changes intentional, whether you build
               alone or with a team.
             </p>
 <div style="
@@ -2456,7 +2511,7 @@
                 </div>
 <div class="principle-desc">
                   Yesterday’s “almost finished” version disappears without a
-                  trail. Git is a time machine for <em>your</em> project — not
+                  trail. Git is a time machine for <em>your</em> project, not
                   only for big engineering teams.
                 </div>
 </div>
@@ -2485,7 +2540,7 @@
                 </div>
 <div class="principle-desc">
                   Models rewrite fast. Git lets you keep the good parts, undo
-                  the rest, and show others what changed — on purpose.
+                  the rest, and show others what changed, on purpose.
                 </div>
 </div>
 <div style="
@@ -2499,8 +2554,7 @@
                 </div>
 <div class="principle-desc">
                   You don’t need to memorize every flag today.
-                  <strong style="color: var(--color-black)">Practice makes perfect</strong>
-                  — and when you forget a command, ask the AI how it went last
+                  <strong style="color: var(--color-black)">Practice makes perfect</strong>, and when you forget a command, ask the AI how it went last
                   time. Doing it often beats watching once.
                 </div>
 </div>
@@ -2508,199 +2562,38 @@
 </div>
 </section><section data-background-color="#ffffff">
 <div class="slide-inner top">
-<span class="eyebrow">Block 01 · History of version control</span>
-<h2>From CVS to Git — 40 Years in 4 Steps</h2>
-<div class="step-list" style="margin-top: var(--space-sm)">
-<div class="step-item">
-<div class="history-year">1986</div>
-<div>
-<div class="step-text">CVS — Concurrent Versions System</div>
-<div class="step-sub">
-                    The first widely used VCS. Centralized: one server, everyone
-                    commits there. Fragile when renaming files, no atomic
-                    commits.
-                  </div>
-</div>
-</div>
-<div class="step-item">
-<div class="history-year">2000</div>
-<div>
-<div class="step-text">
-                    Subversion (SVN) — "CVS done right"
-                  </div>
-<div class="step-sub">
-                    CollabNet improves on CVS: atomic commits, directory
-                    versioning. Still in use at many companies today.
-                  </div>
-</div>
-</div>
-<div class="step-item">
-<div class="history-year">2002</div>
-<div>
-<div class="step-text">BitKeeper — the trigger</div>
-<div class="step-sub">
-                    A proprietary, distributed VCS. The Linux kernel team gets
-                    it for free — until BitKeeper pulls the license in 2005.
-                  </div>
-</div>
-</div>
-<div class="step-item" style="
-                  background: rgba(94, 149, 255, 0.06);
-                  border-color: var(--color-primary);
-                ">
-<div class="history-year history-year-accent">2005</div>
-<div>
-<div class="step-text" style="color: var(--color-black)">
-                    Git — Linus Torvalds builds a new VCS in 10 days
-                  </div>
-<div class="step-sub">
-                    Started 3 April 2005. By 7 April, Git was already managing
-                    its own source code. Distributed, fast, robust — and still
-                    the standard today.
-                  </div>
-</div>
-</div>
-</div>
-</div>
-</section><section data-background-color="#ffffff">
-<div class="slide-inner top">
-<span class="eyebrow">Block 01 · History of version control</span>
-<h2>Linus Torvalds — Not Just Linux</h2>
-<div class="two-col" style="
-                gap: 48px;
-                align-items: flex-start;
-                margin-top: var(--space-sm);
-              ">
-<div class="col-60">
-<div class="principle-list" style="margin-top: 0">
-<div class="principle-item">
-<span class="principle-num">🐧</span>
-<div>
-<div class="principle-title">1991: Linux</div>
-<div class="principle-desc">
-                        At 21, Linus releases the Linux kernel — today it runs
-                        on ~97% of all servers and on every Android device.
-                      </div>
-</div>
-</div>
-<div class="principle-item" style="
-                      background: rgba(94, 149, 255, 0.05);
-                      border-color: rgba(94, 149, 255, 0.3);
-                    ">
-<span class="principle-num" style="color: var(--color-primary)">⚡</span>
-<div>
-<div class="principle-title">2005: Git</div>
-<div class="principle-desc">
-                        After the BitKeeper license dispute, Linus builds Git in
-                        10 days. Today 180M+ developers build on GitHub alone —
-                        plus GitLab, Bitbucket, and more.
-                      </div>
-</div>
-</div>
-</div>
-<div class="big-quote" style="margin-top: 24px; font-size: 16px">
-                  "I'm an egotistical bastard, and I name all my projects after
-                  myself. First 'Linux', now 'git'."
-                </div>
-<div class="quote-source">— Linus Torvalds, 2005</div>
+<span class="eyebrow">Block 01 · Context · 60 seconds</span>
+<h2>Git Became the Default</h2>
 <p style="
-                    margin-top: 10px;
-                    font-size: 13px;
-                    color: var(--color-gray-text);
-                    line-height: 1.45;
-                    max-width: 520px;
-                  ">
-<code>git</code> is British slang for a silly or unpleasant
-                  person — Linus naming the tool after himself, on purpose.
-                </p>
-</div>
-<div class="col-40">
-<div style="
-                    background: var(--color-gray-light);
-                    border: 1px solid var(--color-border);
-                    border-radius: var(--radius-md);
-                    padding: 28px 24px;
-                  ">
-<div style="
-                      font-size: 12px;
-                      font-weight: 700;
-                      text-transform: uppercase;
-                      letter-spacing: 0.12em;
-                      color: var(--color-gray-text);
-                      margin-bottom: 14px;
-                    ">
-                    Git by the numbers
+                font-size: 16px;
+                line-height: 1.55;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 22px;
+              ">
+              Before 2005: centralized tools (CVS, SVN). After BitKeeper’s
+              license fight, Linus Torvalds built <strong style="color: var(--color-black)">Git</strong>
+              in days. Distributed, fast, offline-capable. Still the industry default.
+            </p>
+<div class="step-list" style="gap: 12px; max-width: 820px">
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">→</span>
+<div>
+<div class="step-text">You don’t need the museum tour tonight</div>
+<div class="step-sub">
+                    Setup &amp; install live in <code>handout.md</code>. We spend
+                    time on the model, collaboration, and recovery.
                   </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
+</div>
+</div>
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">→</span>
 <div>
-<div style="
-                          font-size: 32px;
-                          font-weight: 900;
-                          color: var(--color-primary);
-                          line-height: 1;
-                        ">
-                        10
-                      </div>
-<div style="
-                          font-size: 13px;
-                          color: var(--color-gray-text);
-                          margin-top: 2px;
-                        ">
-                        days to Git’s first version
-                      </div>
-</div>
-<div>
-<div style="
-                          font-size: 32px;
-                          font-weight: 900;
-                          color: var(--color-black);
-                          line-height: 1;
-                        ">
-                        ~94%
-                      </div>
-<div style="
-                          font-size: 13px;
-                          color: var(--color-gray-text);
-                          margin-top: 2px;
-                        ">
-                        of developers use Git
-                      </div>
-</div>
-<div>
-<div style="
-                          font-size: 32px;
-                          font-weight: 900;
-                          color: var(--color-primary);
-                          line-height: 1;
-                        ">
-                        180M+
-                      </div>
-<div style="
-                          font-size: 13px;
-                          color: var(--color-gray-text);
-                          margin-top: 2px;
-                        ">
-                        GitHub developers worldwide
-                      </div>
-</div>
-<div>
-<div style="
-                          font-size: 32px;
-                          font-weight: 900;
-                          color: var(--color-black);
-                          line-height: 1;
-                        ">
-                        630M+
-                      </div>
-<div style="
-                          font-size: 13px;
-                          color: var(--color-gray-text);
-                          margin-top: 2px;
-                        ">
-                        repositories on GitHub
-                      </div>
-</div>
-</div>
+<div class="step-text">Git is how teams (and agents) share history</div>
+<div class="step-sub">
+                    Remotes + PRs turn a personal time machine into a review
+                    surface.
+                  </div>
 </div>
 </div>
 </div>
@@ -2709,7 +2602,7 @@
 <div class="slide-inner top slide-compact">
 <span class="eyebrow">Block 01 · Why version control?</span>
 <h2 style="font-size: 28px; margin-bottom: 8px">
-              Git · Open Source · npm — How They Connect
+              Git · Open Source · npm: How They Connect
             </h2>
 <p style="
                 font-size: 15px;
@@ -2793,7 +2686,7 @@
                     line-height: 1.45;
                     color: var(--color-gray-text);
                   ">
-                  Public repos, licenses, issues, reviews. You learn in public —
+                  Public repos, licenses, issues, reviews. You learn in public, 
                   and leave a trail others can trust.
                 </div>
 </div>
@@ -2829,7 +2722,7 @@
                     color: var(--color-gray-text);
                   ">
                   Packages are published from Git tags/releases.
-                  <code>npm install</code> pulls the artifact — the story still
+                  <code>npm install</code> pulls the artifact, the story still
                   lives in the repo.
                 </div>
 </div>
@@ -2851,7 +2744,7 @@
                   line-height: 1.15;
                   letter-spacing: -0.02em;
                 ">
-                Git is how you ship —<br/>
+                Git is how you ship: <br/>
                 with people, and with AI.
               </h1>
 <div class="divider"></div>
@@ -2862,14 +2755,14 @@
                   max-width: 640px;
                   margin: 0 0 18px;
                 ">
-                Not another CLI to memorize — a shared way of working that
+                Not another CLI to memorize, a shared way of working that
                 shows up in every real software job.
               </p>
               <div class="upside-grid">
                 <div class="upside-card">
                   <div class="upside-card-title">Broken? Go back.</div>
                   <div class="upside-card-desc">
-                    A working version from an hour ago is one checkout away —
+                    A working version from an hour ago is one checkout away, 
                     whether you broke it, or the AI did.
                   </div>
                 </div>
@@ -2877,7 +2770,7 @@
                   <div class="upside-card-title">AI rewrites · you decide</div>
                   <div class="upside-card-desc">
                     Models can touch dozens of files in seconds. Diff, keep the
-                    good hunks, throw the rest away — on purpose.
+                    good hunks, throw the rest away, on purpose.
                   </div>
                 </div>
                 <div class="upside-card">
@@ -2891,7 +2784,7 @@
                   <div class="upside-card-title">One link, full story</div>
                   <div class="upside-card-desc">
                     “Send me the project” stops meaning a zip of mystery files.
-                    History, messages, and who changed what — shareable.
+                    History, messages, and who changed what, shareable.
                   </div>
                 </div>
               </div>
@@ -2935,7 +2828,7 @@
 <div class="analogy-label">Safety net</div>
 <div class="analogy-title">Go back anytime</div>
 <div class="analogy-desc">
-                  Every commit is a checkpoint — you can never break anything
+                  Every commit is a checkpoint, you can never break anything
                   permanently
                 </div>
 </div>
@@ -2944,7 +2837,7 @@
 <div class="analogy-label">Parallel worlds</div>
 <div class="analogy-title">Branches</div>
 <div class="analogy-desc">
-                  Experiment in a branch — the original stays untouched
+                  Experiment in a branch, the original stays untouched
                 </div>
 </div>
 <div class="analogy-card">
@@ -2952,12 +2845,12 @@
 <div class="analogy-label">Teamwork</div>
 <div class="analogy-title">Who, what, when</div>
 <div class="analogy-desc">
-                  A complete history — every change is traceable and attributed
+                  A complete history, every change is traceable and attributed
                 </div>
 </div>
 </div>
 <div class="big-quote" style="margin-top: 28px; font-size: 20px">
-              Git doesn't store files — it stores <strong>snapshots</strong> of
+              Git doesn't store files, it stores <strong>snapshots</strong> of
               your project.
             </div>
 </div>
@@ -2977,7 +2870,7 @@
                 margin: 0 0 32px;
               ">
               Cursor and Claude Code rewrite files in seconds. Without Git you
-              can’t review, roll back, or share safely — the model moves fast;
+              can’t review, roll back, or share safely, the model moves fast;
               <strong style="color: var(--color-black)">Git is your undo and review surface</strong>.
             </p>
 <div class="step-list" style="margin-top: 0; gap: 16px; max-width: 920px">
@@ -3015,7 +2908,7 @@
 <span class="step-num" style="font-size: 36px; min-width: 52px; line-height: 1">03</span>
 <div>
 <div class="step-text" style="font-size: 20px">
-                    Diff before you push — you own the PR
+                    Diff before you push, you own the PR
                   </div>
 <div class="step-sub" style="font-size: 15px; margin-top: 6px">
                     Read <code>git diff</code>. Stage with
@@ -3075,7 +2968,7 @@
                     color: var(--color-gray-text);
                     line-height: 1.5;
                   ">
-                  Your files — what you see and edit right now
+                  Your files, what you see and edit right now
                 </div>
 <div style='
                     margin-top: 14px;
@@ -3134,7 +3027,7 @@
                     color: var(--color-gray-text);
                     line-height: 1.5;
                   ">
-                  Selected changes — ready for the next snapshot
+                  Selected changes, ready for the next snapshot
                 </div>
 <div style='
                     margin-top: 14px;
@@ -3193,7 +3086,7 @@
                     color: var(--color-gray-text);
                     line-height: 1.5;
                   ">
-                  Saved snapshots — the full history of your project
+                  Saved snapshots, the full history of your project
                 </div>
 <div style='
                     margin-top: 14px;
@@ -3279,7 +3172,7 @@
                 </text>
 <!-- git command hint -->
 <text fill="#888" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" transform="rotate(-30 152 82)" x="152" y="82">
-                  git checkout -b
+                  git switch -c
                 </text>
 </svg>
 </div>
@@ -3288,7 +3181,7 @@
 <span class="step-num" style="font-size: 15px; color: var(--color-accent-blue)">→</span>
 <div>
 <div class="step-text" style="font-size: 16px">
-                    main is always stable — your production code
+                    main is always stable, your production code
                   </div>
 <div class="step-sub">
                     New features grow on a branch until they're finished and
@@ -3303,7 +3196,7 @@
                     Several branches can exist in parallel
                   </div>
 <div class="step-sub">
-                    Every feature, every bugfix — its own branch
+                    Every feature, every bugfix, its own branch
                   </div>
 </div>
 </div>
@@ -3367,10 +3260,10 @@
 <span class="step-num" style="font-size: 15px; color: var(--color-accent-yellow)">★</span>
 <div>
 <div class="step-text" style="font-size: 16px">
-                    Tags mark important points — releases, for example
+                    Tags mark important points, releases, for example
                   </div>
 <div class="step-sub">
-                    Typically: <code>v1.0.0</code>, <code>v2.1.3</code> —
+                    Typically: <code>v1.0.0</code>, <code>v2.1.3</code>, 
                     semantic versioning
                   </div>
 </div>
@@ -3402,7 +3295,7 @@
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  Version control is non‑negotiable — especially when AI rewrites
+                  Version control is non‑negotiable, especially when AI rewrites
                   files in seconds. Open source + Git kicked off real careers
                   (including mine).
                 </p>
@@ -3418,14 +3311,14 @@
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  Branches are parallel universes; tags bookmark releases —
+                  Branches are parallel universes; tags bookmark releases, 
                   the same loop that ships React to your <code>node_modules</code>.
                 </p>
 </div>
 </div>
 <div class="recap-phrases">
 <div class="recap-phrase">
-                Git stores snapshots — not files.
+                Git stores snapshots, not files.
               </div>
 <div class="recap-phrase">
                 Commit → release → npm install.
@@ -3433,910 +3326,6 @@
 <div class="recap-phrase">
                 Main stays shippable.
               </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SECTION BREAK — Block 03
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner section-break">
-<p class="section-break-kicker">
-              Git should already be on your machine — we only verify
-            </p>
-<h1 class="section-break-title">
-              Check <span class="u">Git</span>
-</h1>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Install macOS
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff" data-slide-tag="repeat">
-<div class="slide-inner top">
-<span class="eyebrow">Block 03 · Check · Troubleshooting only if needed</span>
-<h2>macOS — Confirm Git (install only if missing)</h2>
-<div class="two-col" style="
-                gap: 36px;
-                align-items: flex-start;
-                margin-top: var(--space-sm);
-              ">
-<div class="col-50">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    text-transform: uppercase;
-                    letter-spacing: 0.12em;
-                    margin-bottom: 10px;
-                  ">
-                  Option A · Xcode CLT
-                </div>
-<div class="code-block" style="font-size: 12px">
-<span class="c-gray"># Open Terminal (Spotlight: "Terminal")</span>
-<span class="c-green">$ xcode-select --install</span>
-<span class="c-gray"># Confirm the dialog, wait …</span>
-<span class="c-gray"># then check:</span>
-<span class="c-green">$ git --version</span>
-<span class="c-yellow">git version 2.x.x</span>
-</div>
-<p style="
-                    font-size: 13px;
-                    color: var(--color-gray-text);
-                    margin-top: 12px;
-                    line-height: 1.5;
-                  ">
-                  Enough for this session. Apple ships a recent Git with the
-                  Command Line Tools.
-                </p>
-</div>
-<div class="col-50">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-accent-blue);
-                    text-transform: uppercase;
-                    letter-spacing: 0.12em;
-                    margin-bottom: 10px;
-                  ">
-                  Option B · Homebrew
-                </div>
-<div class="code-block" style="font-size: 12px">
-<span class="c-gray"># If you don't have Homebrew yet: brew.sh</span>
-<span class="c-green">$ brew install git</span>
-<span class="c-green">$ git --version</span>
-</div>
-<div class="step-list" style="margin-top: 16px">
-<div class="step-item">
-<span class="step-num">✓</span>
-<div>
-<div class="step-text">You're done when …</div>
-<div class="step-sub">
-<code>git --version</code> prints a version number
-                      </div>
-</div>
-</div>
-<div class="step-item">
-<span class="step-num">💡</span>
-<div>
-<div class="step-text">Already installed?</div>
-<div class="step-sub">
-                        Help the person next to you — we'll start on the config
-                        together
-                      </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Install Windows
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff" data-slide-tag="repeat">
-<div class="slide-inner top">
-<span class="eyebrow">Block 03 · Check · Troubleshooting only if needed</span>
-<h2>Windows — Confirm Git (install only if missing)</h2>
-<div class="two-col" style="
-                gap: 36px;
-                align-items: flex-start;
-                margin-top: var(--space-sm);
-              ">
-<div class="col-50">
-<div class="step-list">
-<div class="step-item">
-<span class="step-num">01</span>
-<div>
-<div class="step-text">Download the installer</div>
-<div class="step-sub">
-<a href="https://git-scm.com/download/win" style="
-                            color: var(--color-accent-blue);
-                            font-weight: 600;
-                          ">git-scm.com/download/win</a>
-                        — run the 64-bit setup
-                      </div>
-</div>
-</div>
-<div class="step-item">
-<span class="step-num">02</span>
-<div>
-<div class="step-text">The defaults are fine</div>
-<div class="step-sub">
-                        Editor: VS Code/Cursor if offered · leave "Git from the
-                        command line" enabled
-                      </div>
-</div>
-</div>
-<div class="step-item">
-<span class="step-num">03</span>
-<div>
-<div class="step-text">Open Git Bash</div>
-<div class="step-sub">
-                        For this session: <strong>Git Bash</strong> instead of
-                        PowerShell — same commands as on the Mac
-                      </div>
-</div>
-</div>
-<div class="step-item">
-<span class="step-num">04</span>
-<div>
-<div class="step-text">Check the version</div>
-<div class="step-sub"><code>git --version</code></div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-50">
-<div class="code-block" style="font-size: 12px">
-<span class="c-gray"># In Git Bash:</span>
-<span class="c-green">$ git --version</span>
-<span class="c-yellow">git version 2.x.x.windows.1</span>
-</div>
-<div style="
-                    margin-top: 18px;
-                    padding: 14px 16px;
-                    background: rgba(94, 149, 255, 0.08);
-                    border-left: 3px solid #5e95ff;
-                    border-radius: 4px;
-                    font-size: 13px;
-                    color: #1a1a1a;
-                  ">
-<strong>PATH tip:</strong> If <code>git</code> isn't found —
-                  run the installer again and pick "Git from the command line
-                  and also from 3rd-party software", then restart the terminal.
-                </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — git config
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff" data-slide-tag="repeat">
-<div class="slide-inner top">
-<span class="eyebrow">Block 03 · Check · one-time setup</span>
-<h2>One-Time Setup: Your Name &amp; Email</h2>
-<p style="
-                font-size: 14px;
-                color: var(--color-gray-text);
-                margin-bottom: var(--space-sm);
-              ">
-              Every commit records <em>who</em> made it. Use the same email as
-              on GitHub.
-            </p>
-<div class="code-block" style="font-size: 13px">
-<span class="c-gray"># Replace the placeholders with your details</span>
-<span class="c-green">$ git config --global user.name "Your Name"</span>
-<span class="c-green">$ git config --global user.email "you@email.com"</span>
-<span class="c-gray"># Double-check</span>
-<span class="c-green">$ git config --global --list</span>
-</div>
-<div class="chips-row" style="margin-top: 20px">
-<span class="chip primary">Done when: git --version ✓</span>
-<span class="chip">Done when: user.name + user.email ✓</span>
-<span class="chip">Up next: your first commit</span>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SECTION BREAK — Block 04
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner section-break">
-<p class="section-break-kicker">
-              First touch with the terminal is welcome — we type together
-            </p>
-<h1 class="section-break-title">
-              The <span class="u">Local Workflow</span>
-</h1>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 9 — init, add, commit, status
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top">
-<span class="eyebrow">Block 04 · The local workflow</span>
-<h2>Create a Repository &amp; Make Your First Commit</h2>
-<div class="cmd-grid">
-<div class="cmd-grid-card">
-<div class="cmd-grid-top">
-<span class="step-num">01</span>
-<div class="cmd-explain-cmd">git init</div>
-</div>
-<div class="cmd-explain-desc">
-<strong>Create the repo</strong> — adds a hidden
-                  <code>.git/</code> folder. Your project is now versioned.
-                </div>
-</div>
-<div class="cmd-grid-card">
-<div class="cmd-grid-top">
-<span class="step-num">02</span>
-<div class="cmd-explain-cmd">git status</div>
-</div>
-<div class="cmd-explain-desc">
-<strong>Inspect</strong> — what’s modified, staged, or still
-                  untracked. Run this often.
-                </div>
-</div>
-<div class="cmd-grid-card">
-<div class="cmd-grid-top">
-<span class="step-num">03</span>
-<div class="cmd-explain-cmd">git add .</div>
-</div>
-<div class="cmd-explain-desc">
-<strong>Stage</strong> — choose what enters the next commit.
-                  Dot = everything in this folder.
-                </div>
-</div>
-<div class="cmd-grid-card">
-<div class="cmd-grid-top">
-<span class="step-num">04</span>
-<div class="cmd-explain-cmd">
-                    git commit -m "feat: initial commit"
-                  </div>
-</div>
-<div class="cmd-explain-desc">
-<strong>Commit</strong> — save a snapshot with a message and
-                  timestamp. History starts here.
-                </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 9b — Live exercise: first commit
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top practice-slide">
-<div class="practice-layout">
-<div class="practice-copy">
-<h2 class="practice-title">Practice.</h2>
-<div class="practice-meta">
-<div class="practice-meta-block">
-<span class="label">Live · 5 minutes:</span> First commit
-                    from the terminal
-                    <span class="detail">We type together — first terminal contact is welcome.
-                      Stuck later? Ask the AI how the command went — then
-                      practice it again.</span>
-</div>
-<div class="practice-meta-block">
-<span class="label">Tools:</span> Terminal · Git CLI
-                  </div>
-</div>
-</div>
-<aside class="practice-card">
-<div class="practice-check-list">
-<div class="practice-check-item">
-<span class="check"></span><span><code>mkdir my-first-repo</code> → <code>cd</code> into
-                      it</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git init</code> — creates hidden
-                      <code>.git/</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Create <code>README.md</code> (e.g.
-                      <code>echo "# Hello Git" &gt; README.md</code>)</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git status</code> — file should be
-                      <em>untracked</em></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git add .</code> →
-                      <code>git commit -m "feat: initial commit"</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git log --oneline</code> — your first
-                      snapshot</span>
-</div>
-</div>
-</aside>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 10 — log, diff, checkout
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top slide-compact">
-<span class="eyebrow">Block 04 · The local workflow</span>
-<h2 style="font-size: 28px; margin-bottom: 10px">
-              Read the History &amp; Travel Through Time
-            </h2>
-<div class="two-col" style="gap: 28px; align-items: stretch; margin-top: 0">
-<div class="col-50" style="min-width: 0">
-<div class="code-block" style="
-                    margin: 0;
-                    font-size: 12px;
-                    line-height: 1.55;
-                    padding: 14px 16px;
-                  ">
-<span class="c-gray"># Commit history</span>
-<span class="c-green">$ git log --oneline</span>
-<span class="c-yellow">a9d9d3c</span>
-<span class="c-white">feat: add contact form</span>
-<span class="c-yellow">3f2e1d4</span>
-<span class="c-white">fix: header overflow</span>
-<span class="c-yellow">7b8c9a0</span>
-<span class="c-white">feat: add dark mode</span>
-<span class="c-gray"># What changed?</span>
-<span class="c-green">$ git diff</span>
-<span class="c-red">- background: white;</span>
-<span class="c-green">+ background: #151616;</span>
-<span class="c-gray"># Time-travel, then return</span>
-<span class="c-green">$ git checkout 7b8c9a0</span>
-<span class="c-green">$ git checkout main</span>
-</div>
-</div>
-<div class="col-50" style="min-width: 0">
-<div class="step-list" style="margin-top: 0; gap: 10px">
-<div class="step-item" style="padding: 14px 16px; gap: 14px">
-<span class="step-num">🔍</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        git log
-                      </div>
-<div class="step-sub" style="font-size: 13px">
-                        Full history — who, what, when.
-                        <code>--oneline</code> for a compact view
-                      </div>
-</div>
-</div>
-<div class="step-item" style="padding: 14px 16px; gap: 14px">
-<span class="step-num">📊</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        git diff
-                      </div>
-<div class="step-sub" style="font-size: 13px">
-                        Line-by-line changes — red = removed, green = added
-                      </div>
-</div>
-</div>
-<div class="step-item" style="padding: 14px 16px; gap: 14px">
-<span class="step-num">⏪</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        git checkout
-                      </div>
-<div class="step-sub" style="font-size: 13px">
-                        Jump to any commit — or switch back to
-                        <code>main</code>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 11 — Commit messages
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top slide-compact">
-<span class="eyebrow">Block 04 · The local workflow</span>
-<h2>Good Commit Messages — The Difference</h2>
-<div class="two-col" style="
-                gap: 28px;
-                align-items: stretch;
-                margin-top: 6px;
-                flex: 1;
-                min-height: 0;
-              ">
-<div class="col-50" style="
-                  display: flex;
-                  flex-direction: column;
-                  gap: 10px;
-                  min-width: 0;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-red);
-                    text-transform: uppercase;
-                    letter-spacing: 0.12em;
-                  ">
-                  ❌ Subject — bad
-                </div>
-<div class="code-block" style="
-                    font-size: 11.5px;
-                    margin: 0;
-                    padding: 12px 14px;
-                    border-left: 3px solid var(--color-red);
-                  ">
-<span class="c-red">fix</span>
-<span class="c-red">update</span>
-<span class="c-red">changes / asdf / test 2</span>
-</div>
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    text-transform: uppercase;
-                    letter-spacing: 0.12em;
-                  ">
-                  ✓ Subject — good
-                </div>
-<div class="code-block" style="
-                    font-size: 11.5px;
-                    margin: 0;
-                    padding: 12px 14px;
-                    border-left: 3px solid var(--color-primary);
-                  ">
-<span class="c-green">feat: add contact form with validation</span>
-<span class="c-green">fix: correct overflow bug in mobile nav</span>
-<span class="c-green">docs: add setup instructions to README</span>
-</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<div style="
-                      background: rgba(94, 149, 255, 0.08);
-                      border: 1px solid rgba(94, 149, 255, 0.25);
-                      border-radius: 8px;
-                      padding: 8px 12px;
-                      font-size: 12px;
-                    ">
-<code>feat:</code> new feature
-                  </div>
-<div style="
-                      background: rgba(245, 40, 73, 0.06);
-                      border: 1px solid rgba(245, 40, 73, 0.2);
-                      border-radius: 8px;
-                      padding: 8px 12px;
-                      font-size: 12px;
-                    ">
-<code>fix:</code> bug fix
-                  </div>
-<div style="
-                      background: var(--color-gray-light);
-                      border: 1px solid var(--color-border);
-                      border-radius: 8px;
-                      padding: 8px 12px;
-                      font-size: 12px;
-                    ">
-<code>chore:</code> maintenance
-                  </div>
-<div style="
-                      background: rgba(94, 149, 255, 0.06);
-                      border: 1px solid rgba(94, 149, 255, 0.2);
-                      border-radius: 8px;
-                      padding: 8px 12px;
-                      font-size: 12px;
-                    ">
-<code>docs:</code> docs only
-                  </div>
-</div>
-<div style="
-                    font-size: 12.5px;
-                    color: var(--color-gray-text);
-                    line-height: 1.45;
-                  ">
-                  Subject ≈ <strong>~50 characters</strong>, imperative mood:
-                  <em>“If applied, this commit will …”</em>
-</div>
-</div>
-<div class="col-50" style="
-                  display: flex;
-                  flex-direction: column;
-                  gap: 10px;
-                  min-width: 0;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    text-transform: uppercase;
-                    letter-spacing: 0.12em;
-                  ">
-                  Body — when the why matters
-                </div>
-<div class="code-block" style="
-                    font-size: 11.5px;
-                    margin: 0;
-                    padding: 12px 14px;
-                    flex: 1;
-                    line-height: 1.55;
-                  ">
-<span class="c-green">feat: add contact form with validation</span>
-<span class="c-gray"># blank line separates subject from body</span>
-<span class="c-white">Users couldn’t reach support from mobile.</span>
-<span class="c-white">Form posts to /api/contact and shows</span>
-<span class="c-white">inline errors for empty email/message.</span>
-<span class="c-gray"># optional footer / trailer</span>
-<span class="c-white">Fixes #42</span>
-</div>
-<div style="
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
-                    font-size: 12.5px;
-                    color: var(--color-gray-text);
-                    line-height: 1.4;
-                  ">
-<div>
-                    • Body answers <strong>why</strong> — not a paste of the
-                    diff
-                  </div>
-<div>
-                    • Wrap ~72 chars · open editor with
-                    <code>git commit</code> (no <code>-m</code>)
-                  </div>
-<div>
-                    • Link Issues: <code>Fixes #12</code> in the body or footer
-                  </div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Editor: Source Control
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top slide-compact">
-<span class="eyebrow">Block 04 · In the editor</span>
-<h2>VS Code &amp; Cursor — Same Logic, Different Surface</h2>
-<p style="
-                font-size: 14px;
-                color: var(--color-gray-text);
-                margin: 0 0 10px;
-              ">
-              You can do almost everything in the
-              <strong>visual Source Control UI</strong> — same Git under the
-              hood as the terminal. Extensions make history even clearer.
-            </p>
-<div style="
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                gap: 12px;
-              ">
-<div style="
-                  background: var(--color-gray-light);
-                  border: 1px solid var(--color-border);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  CLI → Visual UI
-                </div>
-<div style='
-                    font-family: "JetBrains Mono", monospace;
-                    font-size: 13px;
-                    color: var(--color-black);
-                    margin-bottom: 4px;
-                  '>
-                  git status
-                </div>
-<div style="font-size: 13px; color: var(--color-gray-text)">
-                  Source Control list of changed files
-                </div>
-</div>
-<div style="
-                  background: var(--color-gray-light);
-                  border: 1px solid var(--color-border);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  CLI → Visual UI
-                </div>
-<div style='
-                    font-family: "JetBrains Mono", monospace;
-                    font-size: 13px;
-                    color: var(--color-black);
-                    margin-bottom: 4px;
-                  '>
-                  git add / git commit
-                </div>
-<div style="font-size: 13px; color: var(--color-gray-text)">
-<strong>+</strong> to stage → message box → ✓ Commit
-                </div>
-</div>
-<div style="
-                  background: var(--color-gray-light);
-                  border: 1px solid var(--color-border);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-accent-blue);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  CLI → Visual UI
-                </div>
-<div style='
-                    font-family: "JetBrains Mono", monospace;
-                    font-size: 13px;
-                    color: var(--color-black);
-                    margin-bottom: 4px;
-                  '>
-                  git diff
-                </div>
-<div style="font-size: 13px; color: var(--color-gray-text)">
-                  Click a file → side-by-side red/green diff
-                </div>
-</div>
-<div style="
-                  background: var(--color-gray-light);
-                  border: 1px solid var(--color-border);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-accent-blue);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  CLI → Visual UI
-                </div>
-<div style='
-                    font-family: "JetBrains Mono", monospace;
-                    font-size: 13px;
-                    color: var(--color-black);
-                    margin-bottom: 4px;
-                  '>
-                  git checkout -b …
-                </div>
-<div style="font-size: 13px; color: var(--color-gray-text)">
-                  Branch picker (bottom left) → create branch
-                </div>
-</div>
-</div>
-<div style="
-                margin-top: 12px;
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                gap: 12px;
-                align-items: stretch;
-              ">
-<div style="
-                  background: rgba(94, 149, 255, 0.08);
-                  border: 1px solid rgba(94, 149, 255, 0.28);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-primary);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  Visual interface
-                </div>
-<div style="
-                    font-size: 13.5px;
-                    color: var(--color-black);
-                    line-height: 1.45;
-                  ">
-                  Open Source Control with <code>Ctrl/Cmd+Shift+G</code>. Stage,
-                  commit, sync, and review diffs without leaving the editor —
-                  switch to the terminal anytime when you need precision.
-                </div>
-</div>
-<div style="
-                  background: var(--color-gray-light);
-                  border: 1px solid var(--color-border);
-                  border-radius: var(--radius-md);
-                  padding: 14px 16px;
-                  min-width: 0;
-                  box-sizing: border-box;
-                ">
-<div style="
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: var(--color-black);
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    margin-bottom: 6px;
-                  ">
-                  Plugin example · GitLens
-                </div>
-<div style="
-                    font-size: 13.5px;
-                    color: var(--color-gray-text);
-                    line-height: 1.45;
-                  ">
-<strong style="color: var(--color-black)">GitLens</strong>
-                  adds blame annotations, rich file history, and hover details
-                  on every line — who changed this, when, and why. Install from
-                  the Extensions marketplace in VS Code or Cursor.
-                </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Editor live
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top practice-slide">
-<div class="practice-layout">
-<div class="practice-copy">
-<h2 class="practice-title">Practice.</h2>
-<div class="practice-meta">
-<div class="practice-meta-block">
-<span class="label">Live · 5 minutes:</span> Visual Git +
-                    GitLens
-                    <span class="detail">Same repo — explore the UI, not another first
-                      commit</span>
-</div>
-<div class="practice-meta-block">
-<span class="label">Tools:</span> VS Code / Cursor · Source
-                    Control · GitLens
-                  </div>
-</div>
-</div>
-<aside class="practice-card">
-<div class="practice-check-list">
-<div class="practice-check-item">
-<span class="check"></span><span>Open <code>my-first-repo</code> → Source Control
-                      (<code>Ctrl/Cmd+Shift+G</code>)</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Edit <code>README.md</code>, stage with
-                      <strong>+</strong>, commit via the message box</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Click the file → open the visual
-                      <strong>diff</strong> (red / green)</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Install <strong>GitLens</strong> (Extensions) if you
-                      don’t have it</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Hover a line → blame: who changed it, when, which
-                      commit</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Optional: create a branch from the bottom-left
-                      picker</span>
-</div>
-</div>
-</aside>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         RECAP — Local workflow
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top">
-<span class="eyebrow">Recap · The local workflow</span>
-<h2 style="margin-bottom: 8px">What We Learned</h2>
-<div class="recap-layout">
-<div class="recap-takeaways">
-<div class="recap-takeaway">
-<span class="mark">→</span>
-<p>
-                  Daily loop: <code>git add</code> →
-                  <code>git commit</code> — then inspect with
-                  <code>status</code>, <code>log</code>, <code>diff</code>.
-                </p>
-</div>
-<div class="recap-takeaway">
-<span class="mark">→</span>
-<p>
-                  Commit messages explain <strong>why</strong>, not only what
-                  changed.
-                </p>
-</div>
-<div class="recap-takeaway">
-<span class="mark">→</span>
-<p>
-                  VS Code / Cursor use the same Git — Source Control is just
-                  another surface.
-                </p>
-</div>
-</div>
-<div class="recap-phrases">
-<div class="recap-phrase">
-Commit early, commit often.
-              </div>
-<div class="recap-phrase">
-Status is your compass.
-              </div>
-<div class="recap-phrase">
-Same Git. Different UI.
-              </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         BREAK 1 — after CLI + editor practice
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#151616">
-<div class="slide-inner">
-<div style="max-width: 720px">
-<span class="eyebrow" style="color: var(--color-primary)">~15 minutes</span>
-<h1 style="
-                  color: #fff;
-                  font-size: 64px;
-                  margin: 12px 0 0;
-                  line-height: 1.05;
-                  letter-spacing: -0.03em;
-                ">
-                Break.
-              </h1>
-<div class="divider"></div>
-<p style="
-                  color: rgba(255, 255, 255, 0.55);
-                  font-size: 18px;
-                  line-height: 1.5;
-                  max-width: 480px;
-                  margin: 0;
-                ">
-                Stretch, grab water, ask anything that came up in practice.
-              </p>
-<div class="chips-row" style="margin-top: 28px">
-<span class="chip" style="
-                    background: rgba(255, 255, 255, 0.08);
-                    border-color: rgba(255, 255, 255, 0.15);
-                    color: #fff;
-                  ">Break 1 of 2</span>
-<span class="chip" style="
-                    background: rgba(94, 149, 255, 0.15);
-                    border-color: rgba(94, 149, 255, 0.3);
-                    color: var(--color-primary);
-                  ">Next: GitHub · remotes · Issues · PRs</span>
 </div>
 </div>
 </div>
@@ -4372,7 +3361,7 @@ Same Git. Different UI.
               version-control tool on your machine.
               <strong style="color: var(--color-black)">GitHub</strong> is the
               website that hosts Git repositories in the cloud and adds a
-              collaboration layer on top — profiles, stars, Issues, pull
+              collaboration layer on top: profiles, stars, Issues, pull
               requests, and Actions. Same idea as LinkedIn or Instagram, but the
               feed is code.
             </p>
@@ -4390,7 +3379,7 @@ Same Git. Different UI.
                     color: var(--color-gray-muted);
                     text-align: center;
                   ">
-                  Real repo page: <code>github.com/facebook/react</code> — Code
+                  Real repo page: <code>github.com/facebook/react</code>: Code
                   · Issues · PRs · stars &amp; forks
                 </div>
 </div>
@@ -4404,7 +3393,7 @@ Same Git. Different UI.
                       </div>
 <div class="principle-desc" style="font-size: 13px">
                         Push/pull over HTTPS or SSH. Backup, clone on any
-                        machine — never again “it’s only on my laptop.”
+                        machine, never again “it’s only on my laptop.”
                       </div>
 </div>
 </div>
@@ -4428,7 +3417,7 @@ Same Git. Different UI.
                       </div>
 <div class="principle-desc" style="font-size: 13px">
                         Stars, forks, watchers, and topics make projects
-                        findable — open source lives here first.
+                        findable, open source lives here first.
                       </div>
 </div>
 </div>
@@ -4455,7 +3444,7 @@ Same Git. Different UI.
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
 <span class="eyebrow">Block 05 · GitHub</span>
-<h2>Issues — Track Work, Not Just Code</h2>
+<h2>Issues: Track Work, Not Just Code</h2>
 <div class="two-col" style="
                 gap: 36px;
                 align-items: flex-start;
@@ -4480,7 +3469,7 @@ Same Git. Different UI.
 <div>
 <div class="step-text">Link PRs to Issues</div>
 <div class="step-sub">
-                        In the PR body: <code>Fixes #12</code> — merges can
+                        In the PR body: <code>Fixes #12</code>, merges can
                         auto-close the Issue
                       </div>
 </div>
@@ -4517,7 +3506,7 @@ Same Git. Different UI.
                     color: #1a1a1a;
                   ">
 <strong>Pro move:</strong> open an Issue
-                  <em>before</em> asking the AI to build — the Issue becomes the
+                  <em>before</em> asking the AI to build, the Issue becomes the
                   acceptance criteria for the PR.
                 </div>
 </div>
@@ -4634,7 +3623,7 @@ Same Git. Different UI.
                     First time? <code>git clone</code>
 </div>
 <div class="principle-desc" style="font-size: 13px; margin-top: 4px">
-                    Downloads the whole repo onto a new machine — then use push
+                    Downloads the whole repo onto a new machine, then use push
                     &amp; pull as usual.
                   </div>
 <div class="code-block" style="
@@ -4651,7 +3640,7 @@ Same Git. Different UI.
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
-         PRACTICE — Create GitHub repo & push main
+         PRACTICE — git-warmup from handout
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top practice-slide">
@@ -4660,42 +3649,39 @@ Same Git. Different UI.
 <h2 class="practice-title">Practice.</h2>
 <div class="practice-meta">
 <div class="practice-meta-block">
-<span class="label">Live · 8 minutes:</span> Create repo →
-                    push <code>main</code>
-<span class="detail">Close the loop — local history lands on GitHub</span>
+<span class="label">Live · 8 minutes:</span> Use your handout repo
+                    <code>git-warmup</code>
+<span class="detail">No new repo, continue the pre-work loop</span>
 </div>
 <div class="practice-meta-block">
-<span class="label">Tools:</span> github.com · Terminal ·
-                    SSH or HTTPS
+<span class="label">Tools:</span> Terminal · github.com · your
+                    <code>git-warmup</code> clone
                   </div>
 </div>
 </div>
 <aside class="practice-card">
 <div class="practice-check-list">
 <div class="practice-check-item">
-<span class="check"></span><span>On GitHub: <strong>New repository</strong> → name it
-                      (e.g. <code>my-first-repo</code>) · add a README
-                      optional</span>
+<span class="check"></span><span><code>cd</code> into your handout clone
+                      <code>git-warmup</code> (create it from
+                      <code>handout.md</code> if you skipped pre-work)</span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>Copy the remote URL (SSH preferred if your key
-                      works)</span>
+<span class="check"></span><span><code>git status</code> · <code>git remote -v</code> ·
+                      <code>git log --oneline</code>, confirm origin + last
+                      commit</span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>In your local repo:
-                      <code>git remote add origin &lt;url&gt;</code></span>
+<span class="check"></span><span><code>git pull</code> so local matches GitHub</span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span><code>git push -u origin main</code> — first upload + set
-                      upstream</span>
+<span class="check"></span><span>Append a line to <code>NOTES.md</code> →
+                      <code>git add</code> →
+                      <code>git commit -m "docs: session note"</code></span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>Refresh github.com — commits &amp; files should match
-                      your laptop</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Edit a file → commit → <code>git push</code> → confirm
-                      the new commit online</span>
+<span class="check"></span><span><code>git push</code> · refresh the repo on github.com ·
+                      new commit visible</span>
 </div>
 </div>
 </aside>
@@ -4709,7 +3695,7 @@ Same Git. Different UI.
 <div class="slide-inner top slide-compact">
 <span class="eyebrow">Block 05 · GitHub: the remote repository</span>
 <h2 style="font-size: 28px; margin-bottom: 8px">
-              .gitignore — What Must Never Enter the Repo
+              .gitignore: What Must Never Enter the Repo
             </h2>
 <p style="
                 font-size: 14px;
@@ -4719,7 +3705,7 @@ Same Git. Different UI.
                 margin: 0 0 16px;
               ">
               A plain text file at the repo root. Patterns listed here are
-              ignored by Git — they stay on your machine and never get
+              ignored by Git, they stay on your machine and never get
               committed.
             </p>
 <div class="two-col" style="gap: 28px; align-items: stretch; margin-top: 0">
@@ -4731,7 +3717,7 @@ Same Git. Different UI.
                     padding: 16px 18px;
                   ">
 <span class="c-gray"># .gitignore</span>
-<span class="c-gray"># Secrets — NEVER commit these</span>
+<span class="c-gray"># Secrets: NEVER commit these</span>
 <span class="c-red">.env</span>
 <span class="c-red">.env.local</span>
 <span class="c-red">.env.production</span>
@@ -4757,7 +3743,7 @@ Same Git. Different UI.
                         The .env file = your vault
                       </div>
 <div class="principle-desc" style="font-size: 13px; margin-top: 2px">
-                        API keys, passwords, tokens — never in a repo. Pushed
+                        API keys, passwords, tokens, never in a repo. Pushed
                         once means compromised forever.
                       </div>
 </div>
@@ -4769,7 +3755,7 @@ Same Git. Different UI.
                         Ship <code>.env.example</code> instead
                       </div>
 <div class="principle-desc" style="font-size: 13px; margin-top: 2px">
-                        Same variable names, no real values — the team knows
+                        Same variable names, no real values, the team knows
                         what to fill in locally.
                       </div>
 </div>
@@ -4778,7 +3764,7 @@ Same Git. Different UI.
 <span style="font-size: 22px">🌐</span>
 <div>
 <div class="principle-title" style="font-size: 15px">
-                        README.md — your business card
+                        README.md, your business card
                       </div>
 <div class="principle-desc" style="font-size: 13px; margin-top: 2px">
                         Rendered on GitHub: what the project is, how to set it
@@ -4797,7 +3783,7 @@ Same Git. Different UI.
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
 <span class="eyebrow">Block 05 · GitHub: the remote repository</span>
-<h2>SSH Key — Set It Up Once, Never Type a Password Again</h2>
+<h2>SSH Key: Set It Up Once, Never Type a Password Again</h2>
 <div class="cmd-grid">
 <div class="cmd-grid-card">
 <div class="cmd-grid-top">
@@ -4807,7 +3793,7 @@ Same Git. Different UI.
                   </div>
 </div>
 <div class="cmd-explain-desc">
-<strong>Generate a key</strong> — press Enter to confirm the
+<strong>Generate a key</strong>, press Enter to confirm the
                   path. Passphrase is optional but recommended.
                 </div>
 </div>
@@ -4819,7 +3805,7 @@ Same Git. Different UI.
                   </div>
 </div>
 <div class="cmd-explain-desc">
-<strong>Copy the public key</strong> — Mac shortcut. Or
+<strong>Copy the public key</strong>: Mac shortcut. Or
                   <code>cat ~/.ssh/id_ed25519.pub</code> and copy manually.
                 </div>
 </div>
@@ -4831,7 +3817,7 @@ Same Git. Different UI.
                   </div>
 </div>
 <div class="cmd-explain-desc">
-<strong>Add it on GitHub</strong> — paste the key, give it a
+<strong>Add it on GitHub</strong>, paste the key, give it a
                   label (e.g. “MacBook”), then Add SSH key.
                 </div>
 </div>
@@ -4841,7 +3827,7 @@ Same Git. Different UI.
 <div class="cmd-explain-cmd">ssh -T git@github.com</div>
 </div>
 <div class="cmd-explain-desc">
-<strong>Test the connection</strong> — success looks like:
+<strong>Test the connection</strong>, success looks like:
                   <em>Hi your-name! You've successfully authenticated.</em>
 </div>
 </div>
@@ -4860,7 +3846,7 @@ Same Git. Different UI.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  Git is the tool; GitHub is the social remote — push, pull,
+                  Git is the tool; GitHub is the social remote: push, pull,
                   clone keep them in sync.
                 </p>
 </div>
@@ -4874,7 +3860,7 @@ Same Git. Different UI.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  SSH once — then push without typing a password every time.
+                  SSH once, then push without typing a password every time.
                 </p>
 </div>
 </div>
@@ -4888,6 +3874,47 @@ Never commit .env.
 <div class="recap-phrase">
 Remote = backup + team.
               </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         BREAK 1 — after GitHub remotes
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#151616">
+<div class="slide-inner">
+<div style="max-width: 720px">
+<span class="eyebrow" style="color: var(--color-primary)">~15 minutes</span>
+<h1 style="
+                  color: #fff;
+                  font-size: 64px;
+                  margin: 12px 0 0;
+                  line-height: 1.05;
+                  letter-spacing: -0.03em;
+                ">
+                Break.
+              </h1>
+<div class="divider"></div>
+<p style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 18px;
+                  line-height: 1.5;
+                  max-width: 480px;
+                  margin: 0;
+                ">
+                Stretch, grab water, ask anything that came up so far.
+              </p>
+<div class="chips-row" style="margin-top: 28px">
+<span class="chip" style="
+                    background: rgba(255, 255, 255, 0.08);
+                    border-color: rgba(255, 255, 255, 0.15);
+                    color: #fff;
+                  ">Break 1 of 2</span>
+<span class="chip" style="
+                    background: rgba(94, 149, 255, 0.15);
+                    border-color: rgba(94, 149, 255, 0.3);
+                    color: var(--color-primary);
+                  ">Next: Branches · PRs · conflicts</span>
 </div>
 </div>
 </div>
@@ -4909,7 +3936,7 @@ Remote = backup + team.
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
 <span class="eyebrow">Block 06 · Collaboration</span>
-<h2>The Branch Workflow — Step by Step</h2>
+<h2>The Branch Workflow: Step by Step</h2>
 <div class="two-col" style="
                 gap: 40px;
                 align-items: flex-start;
@@ -4924,7 +3951,7 @@ Remote = backup + team.
                         Create a branch &amp; switch to it
                       </div>
 <div class="step-sub">
-<code>git checkout -b feature/contact-form</code>
+<code>git switch -c feature/contact-form</code>
 </div>
 </div>
 </div>
@@ -4970,7 +3997,7 @@ Remote = backup + team.
                         Code review &amp; merge
                       </div>
 <div class="step-sub">
-                        Work in the feedback — then merge into main
+                        Work in the feedback, then merge into main
                       </div>
 </div>
 </div>
@@ -4992,56 +4019,100 @@ Remote = backup + team.
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
-         PRACTICE — Branch → PR → merge
+         SLIDE — git switch (preferred for branches)
     ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top practice-slide">
-<div class="practice-layout">
-<div class="practice-copy">
-<h2 class="practice-title">Practice.</h2>
-<div class="practice-meta">
-<div class="practice-meta-block">
-<span class="label">Live · 7 minutes:</span> Branch → PR →
-                    merge
-                    <span class="detail">The industry loop — don’t ship straight to
-                      <code>main</code></span>
-</div>
-<div class="practice-meta-block">
-<span class="label">Tools:</span> Terminal · GitHub Pull
-                    Requests
-                  </div>
-</div>
-</div>
-<aside class="practice-card">
-<div class="practice-check-list">
-<div class="practice-check-item">
-<span class="check"></span><span><code>git checkout -b feature/tweak</code> (or any short
-                      name)</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Change something small in <code>README.md</code> →
-                      commit</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git push -u origin feature/tweak</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>On GitHub: <strong>Compare &amp; pull request</strong> →
-                      write a 1-line description</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Review the Files changed tab — then
-                      <strong>Merge pull request</strong></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Locally: <code>git checkout main</code> →
-                      <code>git pull</code> — you’re in sync</span>
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top">
+<span class="eyebrow">Block 06 · Collaboration</span>
+<h2><code>git switch</code>: Prefer This for Branches</h2>
+<div class="two-col" style="gap: 28px; margin-top: var(--space-sm)">
+<div class="col-50">
+<p style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.55;
+                    margin: 0 0 14px;
+                  ">
+                  <code>git checkout</code> does too many jobs, switch
+                  branches, restore files, detach HEAD. Easy to confuse.
+                  Since Git 2.23, <strong style="color: var(--color-black)">use
+                  <code>git switch</code> for everyday branch navigation</strong>, one clear purpose, safer defaults.
+                </p>
+<div class="step-list" style="margin-top: 0; gap: 10px">
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">01</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Switch to an existing branch
+                      </div>
+<div class="step-sub">
+<code>git switch main</code>
 </div>
 </div>
-</aside>
+</div>
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">02</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Create &amp; switch (−c, not −b)
+                      </div>
+<div class="step-sub">
+<code>git switch -c feature/contact-form</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">03</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Jump back to the previous branch
+                      </div>
+<div class="step-sub">
+<code>git switch -</code>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-gray-muted);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  Old → new
+                </div>
+<div class="code-block" style="font-size: 12px; margin-bottom: 14px">
+<span class="c-gray"># create + switch</span>
+<span class="c-red">$ git checkout -b feature/foo</span>
+<span class="c-green">$ git switch -c feature/foo</span>
+<span class="c-gray"># switch branch</span>
+<span class="c-red">$ git checkout main</span>
+<span class="c-green">$ git switch main</span>
+<span class="c-gray"># previous branch</span>
+<span class="c-red">$ git checkout -</span>
+<span class="c-green">$ git switch -</span>
+</div>
+<div style="
+                    background: var(--color-gray-light);
+                    border-radius: var(--radius-md);
+                    padding: 14px 16px;
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    line-height: 1.5;
+                  ">
+<strong style="color: var(--color-black)">When to use <code>git checkout</code>:</strong>
+                  restore a file, inspect an old commit, or legacy docs. For
+                  “change branch” day-to-day, prefer <code>git switch</code>.
+                </div>
+</div>
 </div>
 </div>
 </section>
+
 <!-- ══════════════════════════════════════════════════════
          SLIDE 15 — Merge conflicts
     ══════════════════════════════════════════════════════ -->
@@ -5049,7 +4120,7 @@ Remote = backup + team.
 <div class="slide-inner top slide-compact">
 <span class="eyebrow">Block 06 · Collaboration</span>
 <h2 style="font-size: 28px; margin-bottom: 8px">
-              Merge Conflicts — Not a Disaster
+              Merge Conflicts: Not a Disaster
             </h2>
 <div class="two-col" style="gap: 32px; align-items: stretch; margin-top: 4px">
 <div class="col-50" style="display: flex; flex-direction: column; gap: 10px">
@@ -5084,7 +4155,7 @@ Remote = backup + team.
                     margin: 0;
                     line-height: 1.45;
                   ">
-                  Git marks both versions — you pick one (or combine them), then
+                  Git marks both versions, you pick one (or combine them), then
                   commit.
                 </p>
 </div>
@@ -5204,7 +4275,7 @@ Remote = backup + team.
                           margin-top: 3px;
                           line-height: 1.4;
                         ">
-                        Side-by-side view — Accept Current / Accept Incoming in
+                        Side-by-side view: Accept Current / Accept Incoming in
                         one click
                       </div>
 </div>
@@ -5215,7 +4286,7 @@ Remote = backup + team.
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
-         PRACTICE / LAB — Intentional merge conflict
+         PRACTICE — git-warmup: PR + intentional conflict
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top practice-slide">
@@ -5224,42 +4295,47 @@ Remote = backup + team.
 <h2 class="practice-title">Practice.</h2>
 <div class="practice-meta">
 <div class="practice-meta-block">
-<span class="label">Live · pairs · 10 minutes:</span>
-                    Intentional merge conflict
-                    <span class="detail">Create the mess on purpose — then resolve it calmly</span>
+<span class="label">Live · 10 minutes · pairs ok:</span>
+                    Branch → PR → conflict on <code>git-warmup</code>
+<span class="detail">Same handout repo. Don’t ship straight to
+                      <code>main</code>.</span>
 </div>
 <div class="practice-meta-block">
-<span class="label">Tools:</span> Two branches · same file ·
-                    same line · editor merge UI
+<span class="label">Tools:</span> Terminal · GitHub PRs · editor
+                    merge UI
                   </div>
 </div>
 </div>
 <aside class="practice-card">
 <div class="practice-check-list">
 <div class="practice-check-item">
-<span class="check"></span><span>On <code>main</code>: note one line in
-                      <code>README.md</code> (e.g. the title)</span>
+<span class="check"></span><span><code>cd git-warmup</code> · <code>git switch main</code> ·
+                      <code>git pull</code></span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>Branch A: <code>git checkout -b conflict/a</code> →
-                      change that line → commit → push</span>
+<span class="check"></span><span><code>git switch -c feature/session-note</code> → edit
+                      <code>NOTES.md</code> → commit →
+                      <code>git push -u origin HEAD</code></span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>Back to main: <code>git checkout main</code> → Branch B:
-                      <code>conflict/b</code> → <em>different</em> change to the
-                      <strong>same line</strong> → commit</span>
+<span class="check"></span><span>On GitHub: open a PR → review Files changed →
+                      <strong>Merge</strong> → locally
+                      <code>git switch main &amp;&amp; git pull</code></span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span><code>git merge conflict/a</code> (or merge via PR) —
-                      conflict markers appear</span>
+<span class="check"></span><span>Conflict drill: branch
+                      <code>conflict/a</code> changes the first line of
+                      <code>NOTES.md</code> → commit</span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span>In VS Code / Cursor: Accept Current / Incoming / both →
-                      remove markers</span>
+<span class="check"></span><span>From <code>main</code>: branch
+                      <code>conflict/b</code> changes the <strong>same line</strong>
+                      differently → commit →
+                      <code>git merge conflict/a</code></span>
 </div>
 <div class="practice-check-item">
-<span class="check"></span><span><code>git add</code> → <code>git commit</code> — conflict
-                      resolved. Breathe.</span>
+<span class="check"></span><span>Resolve markers (Accept Current / Incoming / both) →
+                      <code>git add</code> → <code>git commit</code></span>
 </div>
 </div>
 </aside>
@@ -5300,7 +4376,7 @@ Remote = backup + team.
 <div>
 <div class="step-text">No direct pushes to main</div>
 <div class="step-sub">
-                        Even solo projects: practice the habit — future you (and
+                        Even solo projects: practice the habit, future you (and
                         AI) will thank you
                       </div>
 </div>
@@ -5321,12 +4397,23 @@ Remote = backup + team.
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
+         SECTION — Advanced: rebase + worktree
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">The tough block · tonight’s centerpiece</p>
+<h1 class="section-break-title">
+              Rebase &amp; <span class="u">Worktrees</span>
+            </h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
          SLIDE — Merge vs rebase
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
-<span class="eyebrow">Block 06 · Collaboration · Advanced</span>
-<h2>Merge vs Rebase — Pick Consciously</h2>
+<span class="eyebrow">Advanced block · Rebase</span>
+<h2>Merge vs Rebase: Pick Consciously</h2>
 <div class="two-col" style="gap: 28px; margin-top: var(--space-sm)">
 <div class="col-50">
 <div style="
@@ -5340,7 +4427,7 @@ Remote = backup + team.
                   Merge
                 </div>
 <div class="code-block" style="font-size: 12px">
-<span class="c-green">$ git checkout main</span>
+<span class="c-green">$ git switch main</span>
 <span class="c-green">$ git merge feature/login</span>
 </div>
 <p style="
@@ -5365,7 +4452,7 @@ Remote = backup + team.
                   Rebase
                 </div>
 <div class="code-block" style="font-size: 12px">
-<span class="c-green">$ git checkout feature/login</span>
+<span class="c-green">$ git switch feature/login</span>
 <span class="c-green">$ git fetch origin</span>
 <span class="c-green">$ git rebase origin/main</span>
 </div>
@@ -5414,6 +4501,146 @@ Remote = backup + team.
 </div>
 </div>
 </section>
+
+<!-- ══════════════════════════════════════════════════════
+         PRACTICE — git-warmup rebase
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top practice-slide">
+<div class="practice-layout">
+<div class="practice-copy">
+<h2 class="practice-title">Practice.</h2>
+<div class="practice-meta">
+<div class="practice-meta-block">
+<span class="label">Live · ~8 minutes:</span> Rebase a feature onto
+                    <code>main</code> in <code>git-warmup</code>
+<span class="detail">Same handout repo. Linear history on purpose.</span>
+</div>
+<div class="practice-meta-block">
+<span class="label">Tools:</span> Terminal · <code>git-warmup</code> ·
+                    editor if a conflict appears
+                  </div>
+</div>
+</div>
+<aside class="practice-card">
+<div class="practice-check-list">
+<div class="practice-check-item">
+<span class="check"></span><span><code>cd git-warmup</code> · <code>git switch main</code> ·
+                      <code>git pull</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git switch -c feature/rebase-demo</code> → append a
+                      line to <code>NOTES.md</code> → commit (don’t push yet, or
+                      push knowing you may rewrite)</span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>Back on <code>main</code>: append a <em>different</em>
+                      line to <code>NOTES.md</code> → commit →
+                      <code>git push</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git switch feature/rebase-demo</code> →
+                      <code>git rebase main</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>Conflict? edit → <code>git add</code> →
+                      <code>git rebase --continue</code> · panic?
+                      <code>git rebase --abort</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><strong>Rule:</strong> don’t rebase branches others
+                      already pulled unless the team agrees (then
+                      <code>push --force-with-lease</code>)</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Git worktree
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Advanced block · Worktrees</span>
+<h2>Git Worktree: Two Branches at Once</h2>
+<div class="two-col" style="gap: 28px; margin-top: var(--space-sm)">
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-accent-blue);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  The problem
+                </div>
+<p style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.55;
+                    margin: 0 0 14px;
+                  ">
+                  You’re mid-feature on <code>feature/login</code>, then
+                  production needs a hotfix on <code>main</code>.
+                </p>
+<p style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.55;
+                    margin: 0;
+                  ">
+                  Switching branches (<code>git switch</code>) forces you to
+                  stash or commit WIP first. Context switching adds friction, 
+                  especially with AI agents mid-task.
+                </p>
+</div>
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-primary);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  Worktree
+                </div>
+<p style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.55;
+                    margin: 0 0 14px;
+                  ">
+                  A second folder, same repo, different branch checked out.
+                  Both directories share one <code>.git</code> history.
+                </p>
+<div class="code-block" style="font-size: 12px">
+<span class="c-green">$ git worktree add ../repo-hotfix hotfix/urgent</span>
+<span class="c-green">$ cd ../repo-hotfix</span>
+<span class="c-gray"># fix → commit → push</span>
+<span class="c-green">$ git worktree list</span>
+<span class="c-green">$ git worktree remove ../repo-hotfix</span>
+</div>
+</div>
+</div>
+<div style="
+                margin-top: 18px;
+                background: var(--color-gray-light);
+                border-radius: var(--radius-md);
+                padding: 14px 18px;
+                font-size: 13px;
+                color: var(--color-gray-text);
+                line-height: 1.5;
+              ">
+<strong>When to reach for it:</strong> urgent hotfix while WIP is messy ·
+              compare two branches side-by-side · run CI on one branch while
+              coding on another. Safer than <code>git stash</code> when you
+              need both contexts open.
+            </div>
+</div>
+</section>
 <!-- ══════════════════════════════════════════════════════
          RECAP — Collaboration
     ══════════════════════════════════════════════════════ -->
@@ -5433,7 +4660,7 @@ Remote = backup + team.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  Merge conflicts mark both versions — pick (or combine), then
+                  Merge conflicts mark both versions. Pick (or combine), then
                   commit. Not a disaster.
                 </p>
 </div>
@@ -5462,162 +4689,8 @@ No direct pushes to main.
 <!-- ══════════════════════════════════════════════════════
          BREAK 2 — after collaboration practice
     ══════════════════════════════════════════════════════ -->
-<section data-background-color="#151616">
-<div class="slide-inner">
-<div style="max-width: 720px">
-<span class="eyebrow" style="color: var(--color-primary)">~15 minutes</span>
-<h1 style="
-                  color: #fff;
-                  font-size: 64px;
-                  margin: 12px 0 0;
-                  line-height: 1.05;
-                  letter-spacing: -0.03em;
-                ">
-                Break.
-              </h1>
-<div class="divider"></div>
-<p style="
-                  color: rgba(255, 255, 255, 0.55);
-                  font-size: 18px;
-                  line-height: 1.5;
-                  max-width: 480px;
-                  margin: 0;
-                ">
-                Last pause before the lab — stretch, hydrate, clear your head.
-              </p>
-<div class="chips-row" style="margin-top: 28px">
-<span class="chip" style="
-                    background: rgba(255, 255, 255, 0.08);
-                    border-color: rgba(255, 255, 255, 0.15);
-                    color: #fff;
-                  ">Break 2 of 2</span>
-<span class="chip" style="
-                    background: rgba(94, 149, 255, 0.15);
-                    border-color: rgba(94, 149, 255, 0.3);
-                    color: var(--color-primary);
-                  ">Next: Lab · CI · Git + AI</span>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         SECTION BREAK — Block 07
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner section-break">
-<p class="section-break-kicker">Lab · CI · AI tools</p>
-<h1 class="section-break-title">
-<span class="u">Lab</span> &amp; Stretch
-            </h1>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
-         LAB OVERVIEW — Final block checklist
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top">
-<span class="eyebrow">Block 07 · Lab · ~28 minutes · pairs</span>
-<h2>Lab Overview — Ship Something Reviewable</h2>
-<p style="
-                font-size: 15px;
-                line-height: 1.5;
-                color: var(--color-gray-text);
-                max-width: 720px;
-                margin: 0 0 22px;
-              ">
-              Core path for everyone. Stretch when you’re done — don’t block on
-              perfection.
-            </p>
-<div class="two-col" style="gap: 36px; align-items: flex-start; margin-top: 0">
-<div class="col-60">
-<div class="step-list" style="margin-top: 0; gap: 12px">
-<div class="step-item" style="padding: 14px 18px">
-<span class="step-num">01</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        Repo <code>ai-lab-[your-name]</code>
-</div>
-<div class="step-sub">
-                        Create on GitHub · README · push <code>main</code>
-</div>
-</div>
-</div>
-<div class="step-item" style="padding: 14px 18px">
-<span class="step-num">02</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        Scaffold with AI → review → commit
-                      </div>
-<div class="step-sub">
-                        Cursor / Claude Code · read the diff · small commits
-                      </div>
-</div>
-</div>
-<div class="step-item" style="padding: 14px 18px">
-<span class="step-num">03</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-<code>feature/tweak</code> → PR → merge
-                      </div>
-<div class="step-sub">
-                        Branch · change · push · open PR · merge into main
-                      </div>
-</div>
-</div>
-<div class="step-item" style="
-                      padding: 14px 18px;
-                      border-color: var(--color-primary);
-                      background: rgba(94, 149, 255, 0.04);
-                    ">
-<span class="step-num">04</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        Intentional conflict (together)
-                      </div>
-<div class="step-sub">
-                        Same line, two branches → merge → resolve → commit
-                      </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-40">
-<div style="
-                    background: var(--color-gray-light);
-                    border: 1px solid var(--color-border);
-                    border-radius: var(--radius-md);
-                    padding: 22px 20px;
-                  ">
-<div style="
-                      font-size: 11px;
-                      font-weight: 700;
-                      text-transform: uppercase;
-                      letter-spacing: 0.12em;
-                      color: var(--color-primary);
-                      margin-bottom: 12px;
-                    ">
-                    Stretch · advanced
-                  </div>
-<div style="
-                      display: flex;
-                      flex-direction: column;
-                      gap: 12px;
-                      font-size: 14px;
-                      color: var(--color-black);
-                      line-height: 1.4;
-                    ">
-<div>⭐ Enable branch protection on <code>main</code></div>
-<div>⭐ Rebase feature onto <code>main</code></div>
-<div>
-                      ⭐ Open an Issue · link with <code>Fixes #1</code>
-</div>
-<div>⭐ Optional: minimal GitHub Actions CI</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+
+
 <!-- ══════════════════════════════════════════════════════
          SLIDE 16 — CI/CD
     ══════════════════════════════════════════════════════ -->
@@ -5666,7 +4739,7 @@ No direct pushes to main.
 <span class="showcase-icon">🔄</span>
 <div class="showcase-title">Continuous Integration (CI)</div>
 <div class="showcase-desc">
-                    On every push: automated tests, linting, security checks —
+                    On every push: automated tests, linting, security checks, 
                     bugs surface immediately, not at deploy time
                   </div>
 </div>
@@ -5676,7 +4749,7 @@ No direct pushes to main.
 <span class="showcase-icon">🚀</span>
 <div class="showcase-title">Continuous Deployment (CD)</div>
 <div class="showcase-desc">
-                    If the build succeeds, the app goes live automatically — no
+                    If the build succeeds, the app goes live automatically, no
                     more manual deployments
                   </div>
 </div>
@@ -5692,10 +4765,21 @@ No direct pushes to main.
                 color: var(--color-gray-text);
               ">
               🔒 <strong>Security:</strong> GitHub scans commits for
-              accidentally committed API keys (Dependabot, secret scanning) —
+              accidentally committed API keys (Dependabot, secret scanning), 
               one more reason to keep <code>.env</code> in your
               <code>.gitignore</code>.
             </div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Git + AI
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">Keep the model’s output reviewable</p>
+<h1 class="section-break-title">
+              Git + <span class="u">AI</span>
+            </h1>
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
@@ -5722,7 +4806,7 @@ No direct pushes to main.
 <div>
 <div class="layer-title">Branch before the agent runs</div>
 <div class="layer-desc">
-<code>git checkout -b agent/feature-x</code> — keep
+<code>git switch -c agent/feature-x</code>, keep
                     <code>main</code> clean while the model explores.
                   </div>
 </div>
@@ -5732,7 +4816,7 @@ No direct pushes to main.
 <div>
 <div class="layer-title">Diff &amp; stage selectively</div>
 <div class="layer-desc">
-<code>git diff</code> then <code>git add -p</code> — you own
+<code>git diff</code> then <code>git add -p</code>, you own
                     every chunk that enters the commit.
                   </div>
 </div>
@@ -5742,7 +4826,7 @@ No direct pushes to main.
 <div>
 <div class="layer-title">Commit small, reviewable chunks</div>
 <div class="layer-desc">
-                    After each change that <em>works</em> — not one giant dump
+                    After each change that <em>works</em>, not one giant dump
                     at the end of the day.
                   </div>
 </div>
@@ -5777,7 +4861,7 @@ No direct pushes to main.
                     color: var(--color-gray-text);
                     line-height: 1.45;
                   ">
-                  Agent edits = normal file changes. Stage selectively — never
+                  Agent edits = normal file changes. Stage selectively, never
                   “commit all” blindly.
                 </div>
 </div>
@@ -5812,7 +4896,7 @@ No direct pushes to main.
               ">
 <p class="principle-desc" style="margin:0">
               Prefer a real Git workflow on your machine over “magic sync” in
-              hosted builders. Branch → change → small commits → push — you stay
+              hosted builders. Branch → change → small commits → push, you stay
               in control of what lands in history.
               </p>
 </div>
@@ -5825,7 +4909,7 @@ No direct pushes to main.
 <span class="c-gray"># Before letting an agent roam</span>
 <span class="c-green">$ git status &amp;&amp; git stash -u</span>
 <span class="c-gray"># clean slate / park WIP</span>
-<span class="c-green">$ git checkout -b agent/feature-x</span>
+<span class="c-green">$ git switch -c agent/feature-x</span>
 <span class="c-gray"># After the agent finishes</span>
 <span class="c-green">$ git diff</span>
 <span class="c-green">$ git add -p</span>
@@ -5834,6 +4918,415 @@ No direct pushes to main.
 </div>
 </div>
 </section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Pre-push hooks
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI · safety net</span>
+<h2>Pre-push Hooks Catch What Agents Miss</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 18px;
+              ">
+              A <strong style="color: var(--color-black)">pre-push</strong> hook
+              runs on your machine before anything leaves for GitHub. Lint, tests,
+              secret scans: the last gate when an agent just “committed everything.”
+            </p>
+<div class="two-col" style="gap: 28px; align-items: flex-start">
+<div class="col-50">
+<div class="step-list" style="gap: 12px; margin-top: 0">
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">Block the dangerous push</div>
+<div class="step-sub">
+                        Fail CI locally · reject <code>.env</code> / known secret
+                        patterns · refuse force-push to <code>main</code>
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">Keep it fast and boring</div>
+<div class="step-sub">
+                        Lint + unit tests you trust. Save the full suite for CI.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">Don’t let the agent skip it</div>
+<div class="step-sub">
+                        Ban <code>--no-verify</code> in
+                        <code>AGENTS.md</code> / team norms.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div class="code-block" style="font-size: 12px; line-height: 1.65">
+<span class="c-gray"># .husky/pre-push (or .git/hooks/pre-push)</span>
+<span class="c-green">#!/usr/bin/env sh</span>
+<span class="c-green">npm run lint</span>
+<span class="c-green">npm test -- --passWithNoTests</span>
+<span class="c-gray"># optional: refuse if .env is in commits being pushed</span>
+<span class="c-green">if git diff --name-only origin/main..HEAD | grep -E '(^|/)\.env(\.|$)'; then</span>
+<span class="c-red">  echo "Refusing to push .env"; exit 1</span>
+<span class="c-green">fi</span>
+</div>
+<p style="
+                    margin-top: 12px;
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    line-height: 1.45;
+                  ">
+                  Tools:
+                  <a class="link-blue" href="https://typicode.github.io/husky/" rel="noopener" target="_blank">Husky</a>,
+                  <a class="link-blue" href="https://github.com/evilmartians/lefthook" rel="noopener" target="_blank">lefthook</a>,
+                  <a class="link-blue" href="https://pre-commit.com/" rel="noopener" target="_blank">pre-commit</a>,
+                  or a plain
+                  <a class="link-blue" href="https://git-scm.com/docs/githooks#_pre_push" rel="noopener" target="_blank">Git pre-push</a>
+                  hook. Same idea either way.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — AGENTS.md git rules
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI · lasting instructions</span>
+<h2>Put Git Rules in <code>AGENTS.md</code></h2>
+<p class="speaker-lead" style="max-width: 720px; margin-bottom: 18px">
+              Agents read repo instructions. Write the hygiene once; every
+              session inherits it.
+            </p>
+<div style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px 16px;
+                max-width: 920px;
+              ">
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Branch first
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  Never commit or push to <code>main</code>. Start with
+                  <code>git switch -c agent/&lt;topic&gt;</code>.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Review before stage
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+<code>git status</code> + <code>git diff</code>, then
+                  <code>git add -p</code>. No blind “commit all.”
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Small, clear commits
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+<code>feat:</code> / <code>fix:</code> / <code>docs:</code>.
+                  One idea per commit when you can.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Never ship secrets
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  No <code>.env</code>, keys, or credentials. Keep
+                  <code>.gitignore</code> honest.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Respect the gates
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  No <code>--no-verify</code>. No force-push to shared branches
+                  unless a human asks.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Leave it reviewable
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  Clean tree or say what’s WIP. Open a PR; use
+                  <code>Fixes #n</code> when it fits.
+                </div>
+</div>
+</div>
+<p style="
+                margin: 16px 0 0;
+                font-size: 13px;
+                color: var(--color-gray-muted);
+                max-width: 920px;
+              ">
+              Example in this workshop:
+              <code>AGENTS.md</code> · paste a <code>## Git</code> section into
+              every repo agents will touch.
+            </p>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — The future awaits
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Git + AI · looking ahead</span>
+<h2>The Future Awaits</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 18px;
+              ">
+              AI may change <em>how much</em> source control we need in today’s
+              shape, and what “Git at human scale” even means. Worth reading:
+              <a class="link-blue" href="https://www.anthropic.com/research/redesigning-source-control" rel="noopener" target="_blank">Anthropic: Redesigning source control</a>
+              (Scion).
+            </p>
+<div class="step-list" style="gap: 12px; max-width: 860px">
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">Coding isn’t the bottleneck anymore. Infrastructure is</div>
+<div class="step-sub">
+                    At Anthropic, merges jumped from ~2.5k to 30k+ per day.
+                    Source control, CI, and review strain first.
+                  </div>
+</div>
+</div>
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">Git was built for humans (and offline clones)</div>
+<div class="step-sub">
+                    Agent fleets are always online. Huge monorepos push
+                    designs toward server-centric systems. Git isn’t wrong;
+                    the workload is new.
+                  </div>
+</div>
+</div>
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">Still learn Git deeply. Then stay curious</div>
+<div class="step-sub">
+                    Scion isn’t a general Git replacement. For almost every
+                    team today, branch · PR · rebase · review remains the craft.
+                    Tools will evolve; judgment won’t.
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-background-color="#151616">
+<div class="slide-inner">
+<div style="max-width: 720px">
+<span class="eyebrow" style="color: var(--color-primary)">~10 minutes</span>
+<h1 style="
+                  color: #fff;
+                  font-size: 64px;
+                  margin: 12px 0 0;
+                  line-height: 1.05;
+                  letter-spacing: -0.03em;
+                ">
+                Break.
+              </h1>
+<div class="divider"></div>
+<p style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 18px;
+                  line-height: 1.5;
+                  max-width: 480px;
+                  margin: 0;
+                ">
+                Short pause, then the messy-repo lab.
+              </p>
+<div class="chips-row" style="margin-top: 28px">
+<span class="chip" style="
+                    background: rgba(255, 255, 255, 0.08);
+                    border-color: rgba(255, 255, 255, 0.15);
+                    color: #fff;
+                  ">Break 2 of 2</span>
+<span class="chip" style="
+                    background: rgba(94, 149, 255, 0.15);
+                    border-color: rgba(94, 149, 255, 0.3);
+                    color: var(--color-primary);
+                  ">Next: Messy-repo lab</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Block 07
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">Recovery · rebase in anger · worktrees</p>
+<h1 class="section-break-title">
+              Messy-repo <span class="u">Lab</span>
+            </h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         LAB OVERVIEW — Final block checklist
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Lab · ~30–40 min · pairs · folder: lab/</span>
+<h2>Lab: Recover a Messy Repo</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 720px;
+                margin: 0 0 22px;
+              ">
+              No empty-repo ceremony. Run the setup script, then clean history.
+              Details in <code>lab/README.md</code>.
+            </p>
+<div class="two-col" style="gap: 36px; align-items: flex-start; margin-top: 0">
+<div class="col-60">
+<div class="step-list" style="margin-top: 0; gap: 12px">
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Setup <code>messy-app</code>
+</div>
+<div class="step-sub">
+<code>./lab/setup-messy-repo.sh</code> · explore
+                        <code>git log --graph --all</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Rebase <code>feature/welcome</code> onto <code>main</code>
+</div>
+<div class="step-sub">
+                        Expect a conflict in <code>src/welcome.js</code> · resolve ·
+                        <code>--continue</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Optional: push branch · open a PR
+                      </div>
+<div class="step-sub">
+                        Add a GitHub remote if you want the full loop
+                      </div>
+</div>
+</div>
+<div class="step-item" style="
+                      padding: 14px 18px;
+                      border-color: var(--color-primary);
+                      background: rgba(94, 149, 255, 0.04);
+                    ">
+<span class="step-num">04</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Stretch: worktree hotfix
+                      </div>
+<div class="step-sub">
+<code>git worktree add</code> · fix typo on
+                        <code>hotfix/typo</code> · remove worktree
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-40">
+<div style="
+                    background: var(--color-gray-light);
+                    border: 1px solid var(--color-border);
+                    border-radius: var(--radius-md);
+                    padding: 22px 20px;
+                  ">
+<div style="
+                      font-size: 11px;
+                      font-weight: 700;
+                      text-transform: uppercase;
+                      letter-spacing: 0.12em;
+                      color: var(--color-primary);
+                      margin-bottom: 12px;
+                    ">
+                    Done when
+                  </div>
+<div style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 12px;
+                      font-size: 14px;
+                      color: var(--color-black);
+                      line-height: 1.4;
+                    ">
+<div>✓ Feature rebases cleanly onto main</div>
+<div>✓ No conflict markers left behind</div>
+<div>✓ You can say when <em>not</em> to rebase</div>
+<div>✓ (Stretch) Hotfix via worktree</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
 <!-- ══════════════════════════════════════════════════════
          RECAP — Lab · CI · AI
     ══════════════════════════════════════════════════════ -->
@@ -5846,21 +5339,21 @@ No direct pushes to main.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  After <code>git push</code>, CI can test and build — green
+                  After <code>git push</code>, CI can test and build. Green
                   checks before merge.
                 </p>
 </div>
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  AI writes fast; Git keeps it reviewable —
+                  AI writes fast; Git keeps it reviewable: 
                   <code>diff</code> and <code>add -p</code> before you commit.
                 </p>
 </div>
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  You own the PR — not the model. Small, reviewable commits win.
+                  You own the PR, not the model. Small, reviewable commits win.
                 </p>
 </div>
 </div>
@@ -5884,7 +5377,7 @@ Never commit blind.
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
 <span class="eyebrow">For next week</span>
-<h2>Homework: A 7-Day Developer Journal</h2>
+<h2>Homework: Practice the Hard Parts</h2>
 <div class="two-col" style="
                 gap: 36px;
                 align-items: flex-start;
@@ -5893,35 +5386,32 @@ Never commit blind.
 <div class="col-60">
 <div class="step-list">
 <div class="step-item">
-<span class="step-num">📁</span>
+<span class="step-num">01</span>
 <div>
-<div class="step-text">
-                        Create a repository: <code>my-learning-journal</code>
-</div>
+<div class="step-text">Re-run the messy-repo lab once solo</div>
 <div class="step-sub">
-                        On GitHub — public or private, your call
+                        Delete <code>lab/messy-app</code> · run the setup script ·
+                        rebase through the conflict without notes if you can
                       </div>
 </div>
 </div>
 <div class="step-item">
-<span class="step-num">📝</span>
+<span class="step-num">02</span>
 <div>
-<div class="step-text">One markdown file per day</div>
+<div class="step-text">One real feature branch + PR on any project</div>
 <div class="step-sub">
-<code>day1.md</code> through <code>day7.md</code> — What
-                        did you learn? Which problem? How did you solve it?
+                        Prefer a small change from Cursor / Claude Code, 
+                        review the diff, commit small, open the PR
                       </div>
 </div>
 </div>
 <div class="step-item">
-<span class="step-num">🌿</span>
+<span class="step-num">03</span>
 <div>
-<div class="step-text">
-                        Create a branch &amp; merge a PR
-                      </div>
+<div class="step-text">Try a worktree once this week</div>
 <div class="step-sub">
-                        At least one feature branch + a pull request you review
-                        yourself
+                        Mid-feature? Spin a hotfix folder with
+                        <code>git worktree add</code> instead of stashing
                       </div>
 </div>
 </div>
@@ -5942,7 +5432,7 @@ Never commit blind.
                       color: var(--color-gray-text);
                       margin-bottom: 12px;
                     ">
-                    Success looks like
+                    Stretch
                   </div>
 <div style="
                       display: flex;
@@ -5952,30 +5442,9 @@ Never commit blind.
                       color: var(--color-black);
                       line-height: 1.4;
                     ">
-<div>✓  Repo on GitHub with ≥7 commits</div>
-<div>✓  One merged self-PR visible in History</div>
-<div>✓  README.md on the repo home page</div>
-</div>
-<div style="
-                      font-size: 11px;
-                      font-weight: 700;
-                      text-transform: uppercase;
-                      letter-spacing: 0.12em;
-                      color: var(--color-primary);
-                      margin: 18px 0 12px;
-                    ">
-                    Advanced bonus
-                  </div>
-<div style="
-                      display: flex;
-                      flex-direction: column;
-                      gap: 8px;
-                      font-size: 13px;
-                      color: var(--color-black);
-                    ">
-<div>⭐  Protect main + CODEOWNERS</div>
-<div>⭐  Rebase a feature branch cleanly</div>
-<div>⭐  Add a CI workflow + GitHub Pages</div>
+<div>✓ Protect <code>main</code> on a personal repo</div>
+<div>✓ Read the Anthropic Scion article end-to-end</div>
+<div>✓ Optional: minimal GitHub Actions workflow</div>
 </div>
 </div>
 </div>
@@ -5996,7 +5465,7 @@ Never commit blind.
                     margin-top: 8px;
                     line-height: 1.15;
                   ">
-                  You leave with a<br/>working Git loop.
+                  You leave ready to<br/>rebase, review &amp; recover.
                 </h1>
 <div class="divider"></div>
 <p style="
@@ -6005,8 +5474,8 @@ Never commit blind.
                     max-width: 480px;
                     line-height: 1.5;
                   ">
-                  add → commit → push · branches &amp; PRs · conflicts without
-                  panic · AI changes you can still review.
+                  PRs · conflicts · rebase + worktrees · AI changes you can
+                  still review · a messy repo you cleaned up.
                 </p>
 <div class="chips-row" style="margin-top: 22px">
 <span class="chip" style="
@@ -6018,20 +5487,40 @@ Never commit blind.
                       background: rgba(94, 149, 255, 0.15);
                       border-color: rgba(94, 149, 255, 0.3);
                       color: var(--color-primary);
-                    ">Homework: my-learning-journal</span>
+                    ">Homework: hard parts</span>
 </div>
 </div>
 <div class="col-40" style="
                   display: flex;
+                  flex-direction: column;
                   align-items: center;
                   justify-content: center;
+                  gap: 14px;
                 ">
-<div style="
-                    background: rgba(255, 255, 255, 0.92);
-                    padding: 14px 24px;
+<a href="https://drublic.github.io/dl-school-git/?lang=en" rel="noopener" target="_blank" style="
+                    display: block;
+                    background: #fff;
+                    padding: 14px;
                     border-radius: 16px;
+                    line-height: 0;
+                    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
                   ">
-<img alt="DL School" src="images/dl-school-logo.svg" style="height: 40px; display: block"/>
+<img alt="QR code to slides" src="images/slides-qr.png" style="
+                      width: 200px;
+                      height: 200px;
+                      display: block;
+                    "/>
+</a>
+<div style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.55);
+                    text-align: center;
+                    line-height: 1.4;
+                    max-width: 220px;
+                  ">
+                    Scan for the slides<br/>
+<a class="link-blue" href="https://drublic.github.io/dl-school-git/?lang=en" rel="noopener" target="_blank" style="font-size: 11px">drublic.github.io/dl-school-git</a>
 </div>
 </div>
 </div>
@@ -6066,7 +5555,7 @@ Never commit blind.
                 max-width: 720px;
                 margin: 0 0 16px;
               ">
-              A leaked API key is fixable — if you do the steps in the right
+              A leaked API key is fixable if you do the steps in the right
               order.
               <strong style="color: var(--color-black)">Rotate first.</strong>
               History cleanup comes after.
@@ -6075,7 +5564,7 @@ Never commit blind.
 <div class="panic-card">
 <span class="step-num">01</span>
 <div>
-<div class="panic-card-title">Breathe — what does it unlock?</div>
+<div class="panic-card-title">Breathe. What does it unlock?</div>
 <p class="panic-card-desc">
                     DB access, paid API, mail? Account and org set the urgency.
                   </p>
@@ -6107,7 +5596,7 @@ Never commit blind.
 <div>
 <div class="panic-card-title">Clean history (optional)</div>
 <p class="panic-card-desc">
-<code>git filter-repo</code> or GitHub support — cosmetics
+<code>git filter-repo</code> or GitHub support: cosmetics
                     only, after step 03.
                   </p>
 </div>
@@ -6128,7 +5617,7 @@ Never commit blind.
               </div>
 <div>
 <div class="panic-rules-label">Honesty</div>
-                Never quietly edit it out — provider logs show every use.
+                Never quietly edit it out. Provider logs show every use.
               </div>
 </div>
 </div>
@@ -6156,7 +5645,7 @@ Never commit blind.
                     color: var(--color-gray-text);
                     margin-bottom: 8px;
                   ">
-                  1. Check the status — where does the key show up?
+                  1. Check the status, where does the key show up?
                 </div>
 <div class="code-block" style="font-size: 11.5px; padding: 12px 14px">
 <span class="c-gray"># Search the commit history for the key</span>
@@ -6229,7 +5718,7 @@ Never commit blind.
                     color: var(--color-gray-text);
                     margin-bottom: 6px;
                   ">
-                  2. Assume the worst — rotate the key
+                  2. Assume the worst, rotate the key
                 </div>
 <div style="
                     padding: 10px 12px;
@@ -6276,7 +5765,7 @@ Never commit blind.
                     color: var(--color-gray-text);
                     line-height: 1.45;
                   ">
-                  ⚠️  <strong>Force push</strong> rewrites history —
+                  ⚠️  <strong>Force push</strong> rewrites history, 
                   everyone else must re-clone. Agree with the team first.
                 </div>
 </div>
@@ -6330,7 +5819,7 @@ Never commit blind.
           "</div>" +
           "</div>";
 
-        const tagLabels = { repeat: "Repeat" };
+        const tagLabels = { repeat: "Repeat", bonus: "Bonus" };
 
         function ensureSlideTag(sec, header) {
           const tag = (sec.getAttribute("data-slide-tag") || "").toLowerCase();
@@ -6405,14 +5894,7 @@ Never commit blind.
           "<style>#nav-btn,#nav-overlay,#lang-switch{display:none!important}</style>",
         );
     </script>
-<script src="i18n.js"></script>
-<!-- ─── Language switch ───────────────────────────────────── -->
-<div aria-label="Language" id="lang-switch" role="group">
-<button aria-pressed="true" class="is-active" data-lang-option="en" type="button">
-        EN
-      </button>
-<button aria-pressed="false" data-lang-option="de" type="button">DE</button>
-</div>
+<!-- EN-only deck (New Batch 10/2026). Bilingual EN↔DE: legacy/index.html -->
 <!-- ─── Slide Navigator ───────────────────────────────────── -->
 <button id="nav-btn" onclick="navToggle()" title="Slide navigator (G)">
 <svg fill="none" height="14" viewbox="0 0 18 14" width="18" xmlns="http://www.w3.org/2000/svg">
