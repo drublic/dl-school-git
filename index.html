@@ -3489,8 +3489,16 @@
 </div>
 </div>
 <div class="col-50">
+<div style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--color-gray-text);
+                    margin-bottom: 8px;
+                  ">
+                  From the CLI (
+                  <a class="link-blue" href="https://cli.github.com/" rel="noopener" target="_blank">GitHub CLI</a>)
+                </div>
 <div class="code-block" style="font-size: 12px">
-<span class="c-gray"># From the CLI (gh)</span>
 <span class="c-green">$ gh issue create -t "Login fails on Safari" \ -b "Repro
                     steps…" -l bug</span>
 <span class="c-green">$ gh issue list</span>
@@ -3884,7 +3892,7 @@ Remote = backup + team.
 <section data-background-color="#151616">
 <div class="slide-inner">
 <div style="max-width: 720px">
-<span class="eyebrow" style="color: var(--color-primary)">~15 minutes</span>
+<span class="eyebrow" style="color: var(--color-primary)">~7 minutes</span>
 <h1 style="
                   color: #fff;
                   font-size: 64px;
@@ -4503,61 +4511,6 @@ Remote = backup + team.
 </section>
 
 <!-- ══════════════════════════════════════════════════════
-         PRACTICE — git-warmup rebase
-    ══════════════════════════════════════════════════════ -->
-<section data-background-color="#ffffff">
-<div class="slide-inner top practice-slide">
-<div class="practice-layout">
-<div class="practice-copy">
-<h2 class="practice-title">Practice.</h2>
-<div class="practice-meta">
-<div class="practice-meta-block">
-<span class="label">Live · ~8 minutes:</span> Rebase a feature onto
-                    <code>main</code> in <code>git-warmup</code>
-<span class="detail">Same handout repo. Linear history on purpose.</span>
-</div>
-<div class="practice-meta-block">
-<span class="label">Tools:</span> Terminal · <code>git-warmup</code> ·
-                    editor if a conflict appears
-                  </div>
-</div>
-</div>
-<aside class="practice-card">
-<div class="practice-check-list">
-<div class="practice-check-item">
-<span class="check"></span><span><code>cd git-warmup</code> · <code>git switch main</code> ·
-                      <code>git pull</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git switch -c feature/rebase-demo</code> → append a
-                      line to <code>NOTES.md</code> → commit (don’t push yet, or
-                      push knowing you may rewrite)</span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Back on <code>main</code>: append a <em>different</em>
-                      line to <code>NOTES.md</code> → commit →
-                      <code>git push</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><code>git switch feature/rebase-demo</code> →
-                      <code>git rebase main</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span>Conflict? edit → <code>git add</code> →
-                      <code>git rebase --continue</code> · panic?
-                      <code>git rebase --abort</code></span>
-</div>
-<div class="practice-check-item">
-<span class="check"></span><span><strong>Rule:</strong> don’t rebase branches others
-                      already pulled unless the team agrees (then
-                      <code>push --force-with-lease</code>)</span>
-</div>
-</div>
-</aside>
-</div>
-</div>
-</section>
-<!-- ══════════════════════════════════════════════════════
          SLIDE — Git worktree
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
@@ -5171,7 +5124,7 @@ No direct pushes to main.
 <section data-background-color="#151616">
 <div class="slide-inner">
 <div style="max-width: 720px">
-<span class="eyebrow" style="color: var(--color-primary)">~10 minutes</span>
+<span class="eyebrow" style="color: var(--color-primary)">~7 minutes</span>
 <h1 style="
                   color: #fff;
                   font-size: 64px;
@@ -5223,7 +5176,7 @@ No direct pushes to main.
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
-<span class="eyebrow">Lab · ~30–40 min · pairs · folder: lab/</span>
+<span class="eyebrow">Lab · ~30–40 min · pairs/groups</span>
 <h2>Lab: Recover a Messy Repo</h2>
 <p style="
                 font-size: 15px;
@@ -5242,11 +5195,11 @@ No direct pushes to main.
 <span class="step-num">01</span>
 <div>
 <div class="step-text" style="font-size: 16px">
-                        Setup <code>messy-app</code>
-</div>
+                        Clone the prepared messy repo
+                      </div>
 <div class="step-sub">
-<code>./lab/setup-messy-repo.sh</code> · explore
-                        <code>git log --graph --all</code>
+<code>git clone -b feature/welcome https://github.com/drublic/dl-school-git-messy.git</code>
+                        · explore <code>git log --graph --all</code>
 </div>
 </div>
 </div>
@@ -5390,8 +5343,9 @@ Never commit blind.
 <div>
 <div class="step-text">Re-run the messy-repo lab once solo</div>
 <div class="step-sub">
-                        Delete <code>lab/messy-app</code> · run the setup script ·
-                        rebase through the conflict without notes if you can
+                        Fresh clone of
+                        <code>dl-school-git-messy</code> · rebase through the
+                        conflict without notes if you can
                       </div>
 </div>
 </div>

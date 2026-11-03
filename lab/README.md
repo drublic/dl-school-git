@@ -6,7 +6,14 @@ You start from a **prepared messy repository**, not from an empty GitHub project
 
 ## Setup (once per machine)
 
-From this `lab/` folder:
+**Preferred:** clone the prepared repo (starts on `feature/welcome`):
+
+```bash
+git clone -b feature/welcome https://github.com/drublic/dl-school-git-messy.git
+cd dl-school-git-messy
+```
+
+**Alternative (offline / regenerate):** from this `lab/` folder:
 
 ```bash
 chmod +x setup-messy-repo.sh
@@ -14,11 +21,11 @@ chmod +x setup-messy-repo.sh
 cd messy-app
 ```
 
-The script creates `messy-app/` with:
+What you get:
 
 - `main` ahead with a recent commit
 - `feature/welcome` that diverged and will conflict on merge/rebase
-- A second local branch `hotfix/typo` for the worktree stretch
+- A second branch `hotfix/typo` for the worktree stretch
 - A few noisy commits so `git log --oneline --graph --all` looks “real”
 
 ## Core path
@@ -83,7 +90,11 @@ git worktree remove ../messy-app-hotfix
 ## Reset
 
 ```bash
-# from lab/
+# Preferred: delete your clone and clone again
+rm -rf dl-school-git-messy
+git clone -b feature/welcome https://github.com/drublic/dl-school-git-messy.git
+
+# Or regenerate locally from lab/
 rm -rf messy-app messy-app-hotfix
 ./setup-messy-repo.sh
 ```
