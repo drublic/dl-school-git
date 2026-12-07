@@ -97,7 +97,10 @@
         background: var(--color-gray-light);
         border: 1px solid var(--color-border);
         border-radius: 5px;
-        padding: 0.12em 0.42em;
+        padding: 0.05em 0.42em;
+        line-height: 1.35;
+        display: inline-block;
+        vertical-align: baseline;
         white-space: nowrap;
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
@@ -1780,6 +1783,7 @@
         font-size: 15px;
         color: var(--color-gray-text);
         margin-top: 4px;
+        line-height: 1.45;
       }
 
       .history-year {
@@ -2088,7 +2092,7 @@
                 </p>
 <div class="chips-row">
 <span class="chip primary">Mon, 7 Dec 2026 · 18:00–21:00 CET</span>
-<span class="chip">TrainerIn: Hans Reinl</span>
+<span class="chip">Trainer: Hans Reinl</span>
 <span class="chip">3 hours · English</span>
 </div>
 </div>
@@ -2283,12 +2287,12 @@
 <div class="agenda-act-body">
 <div class="agenda-act-head">
 <div class="agenda-act-title">Why Git · Mental Model</div>
-<div class="agenda-act-time">~25 min</div>
+<div class="agenda-act-time">~35 min</div>
 </div>
 <div class="agenda-act-sub">
                       Short frame · three zones · branches (daily loop in handout)
                     </div>
-<div class="agenda-act-blocks">Kickoff · model · then straight to GitHub</div>
+<div class="agenda-act-blocks">Kickoff · model · recap</div>
 </div>
 </div>
 <div class="agenda-act">
@@ -2296,16 +2300,16 @@
 <div class="agenda-act-body">
 <div class="agenda-act-head">
 <div class="agenda-act-title">Collaborate · Rebase · Worktrees</div>
-<div class="agenda-act-time">~50 min</div>
+<div class="agenda-act-time">~70 min</div>
 </div>
 <div class="agenda-act-sub">
-                      PRs · conflicts · rebase on purpose · two branches at once
+                      GitHub · PRs · conflicts · rebase on purpose · two branches at once
                     </div>
-<div class="agenda-act-blocks">GitHub · advanced block · one short break</div>
+<div class="agenda-act-blocks">Remotes · practices · advanced · two short breaks</div>
 </div>
 </div>
 <div class="agenda-break" aria-hidden="true">
-<span>Then AI + recovery lab</span>
+<span>Then AI + 15-min recovery lab</span>
 </div>
 <div class="agenda-act">
 <div class="agenda-act-num">03</div>
@@ -2315,10 +2319,9 @@
 <div class="agenda-act-time">~40 min</div>
 </div>
 <div class="agenda-act-sub">
-                      Branch first · review diffs · future of source control ·
-                      recover a messy repo
+                      Branch first · review diffs · 15-min messy-repo lab · wrap-up
                     </div>
-<div class="agenda-act-blocks">Hygiene · lab · wrap-up</div>
+<div class="agenda-act-blocks">Hygiene · lab · Q&amp;A</div>
 </div>
 </div>
 </div>
@@ -2792,31 +2795,7 @@
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
-         SLIDE 6 — The chaos without Git
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Git · Open Source · npm
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Frame: why manage source code
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 5 — History of version control
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 5b — Linus Torvalds & Git
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE — Why this should excite you
-    ══════════════════════════════════════════════════════ -->
-
-<!-- ══════════════════════════════════════════════════════
-         SLIDE 8 — Git as a time machine
+         SLIDE — Git as a time machine
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
@@ -2828,8 +2807,8 @@
 <div class="analogy-label">Safety net</div>
 <div class="analogy-title">Go back anytime</div>
 <div class="analogy-desc">
-                  Every commit is a checkpoint, you can never break anything
-                  permanently
+                  Every commit is a checkpoint, you can usually recover a
+                  working version from earlier tonight
                 </div>
 </div>
 <div class="analogy-card">
@@ -4460,9 +4439,8 @@ Remote = backup + team.
                   Rebase
                 </div>
 <div class="code-block" style="font-size: 12px">
-<span class="c-green">$ git switch feature/login</span>
-<span class="c-green">$ git fetch origin</span>
-<span class="c-green">$ git rebase origin/main</span>
+<span class="c-green">$ git rebase --interactive origin/main</span>
+<span class="c-gray"># pick / reword / squash / drop …</span>
 </div>
 <p style="
                     font-size: 13px;
@@ -4470,9 +4448,10 @@ Remote = backup + team.
                     margin-top: 12px;
                     line-height: 1.5;
                   ">
-                  Replays your commits on top of main → linear history.
-                  <strong>Never rebase a branch others already pulled</strong>
-                  unless the team agrees.
+                  Main use: <strong>squash WIP into clean commits</strong>
+                  before you open a PR. Also replays onto main for a linear
+                  history. <strong>Never rebase a branch others already
+                  pulled</strong> unless the team agrees.
                 </p>
 </div>
 </div>
@@ -4640,11 +4619,6 @@ No direct pushes to main.
 </div>
 </section>
 <!-- ══════════════════════════════════════════════════════
-         BREAK 2 — after collaboration practice
-    ══════════════════════════════════════════════════════ -->
-
-
-<!-- ══════════════════════════════════════════════════════
          SLIDE 16 — CI/CD
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
@@ -4717,9 +4691,9 @@ No direct pushes to main.
                 font-size: 13px;
                 color: var(--color-gray-text);
               ">
-              🔒 <strong>Security:</strong> GitHub scans commits for
-              accidentally committed API keys (Dependabot, secret scanning), 
-              one more reason to keep <code>.env</code> in your
+              🔒 <strong>Security:</strong> GitHub secret scanning (and push
+              protection) watches for accidentally committed API keys, one more
+              reason to keep <code>.env</code> in your
               <code>.gitignore</code>.
             </div>
 </div>
@@ -5070,53 +5044,165 @@ No direct pushes to main.
          SLIDE — The future awaits
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
-<div class="slide-inner top">
+<div class="slide-inner top slide-compact">
 <span class="eyebrow">Git + AI · looking ahead</span>
-<h2>The Future Awaits</h2>
+<h2 style="font-size: 28px; margin-bottom: 8px">The Future Awaits</h2>
 <p style="
-                font-size: 15px;
-                line-height: 1.5;
+                font-size: 14px;
+                line-height: 1.45;
                 color: var(--color-gray-text);
-                max-width: 760px;
-                margin: 0 0 18px;
+                max-width: 920px;
+                margin: 0 0 14px;
               ">
               AI may change <em>how much</em> source control we need in today’s
-              shape, and what “Git at human scale” even means. Worth reading:
+              shape. First read:
               <a class="link-blue" href="https://www.anthropic.com/research/redesigning-source-control" rel="noopener" target="_blank">Anthropic: Redesigning source control</a>
               (Scion).
             </p>
-<div class="step-list" style="gap: 12px; max-width: 860px">
-<div class="step-item" style="padding: 16px 20px">
+<div class="two-col" style="gap: 24px; align-items: flex-start; margin-top: 0">
+<div class="col-40">
+<div class="step-list" style="gap: 10px; margin-top: 0">
+<div class="step-item" style="padding: 14px 16px">
 <span class="step-num">01</span>
 <div>
-<div class="step-text">Coding isn’t the bottleneck anymore. Infrastructure is</div>
-<div class="step-sub">
-                    At Anthropic, merges jumped from ~2.5k to 30k+ per day.
-                    Source control, CI, and review strain first.
-                  </div>
+<div class="step-text" style="font-size: 15px">
+                        Coding isn’t the bottleneck. Infrastructure is
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        At Anthropic, merges jumped from ~2.5k to 30k+ per day.
+                        Source control, CI, and review strain first.
+                      </div>
 </div>
 </div>
-<div class="step-item" style="padding: 16px 20px">
+<div class="step-item" style="padding: 14px 16px">
 <span class="step-num">02</span>
 <div>
-<div class="step-text">Git was built for humans (and offline clones)</div>
-<div class="step-sub">
-                    Agent fleets are always online. Huge monorepos push
-                    designs toward server-centric systems. Git isn’t wrong;
-                    the workload is new.
-                  </div>
+<div class="step-text" style="font-size: 15px">
+                        Git was built for humans (and offline clones)
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Agent fleets are always online. Huge monorepos push
+                        toward server-centric systems. Git isn’t wrong; the
+                        workload is new.
+                      </div>
 </div>
 </div>
-<div class="step-item" style="padding: 16px 20px">
+<div class="step-item" style="padding: 14px 16px">
 <span class="step-num">03</span>
 <div>
-<div class="step-text">Still learn Git deeply. Then stay curious</div>
-<div class="step-sub">
-                    Scion isn’t a general Git replacement. For almost every
-                    team today, branch · PR · rebase · review remains the craft.
-                    Tools will evolve; judgment won’t.
-                  </div>
+<div class="step-text" style="font-size: 15px">
+                        Scion isn’t a general Git replacement
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        For almost every team today, branch · PR · rebase ·
+                        review remains the craft. Tools will evolve; judgment
+                        won’t.
+                      </div>
 </div>
+</div>
+</div>
+</div>
+<div class="col-60">
+<img alt="Anthropic chart: changes merged per day in the monorepo, January–September 2026, peaking at 30,401 on Sep 9" src="images/scion-merges-day.png" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-card);
+                    border: 1px solid var(--color-border);
+                    background: #fff;
+                  "/>
+<div style="
+                    margin-top: 8px;
+                    font-size: 11px;
+                    color: var(--color-gray-muted);
+                    text-align: center;
+                    line-height: 1.4;
+                  ">
+                  Chart from Anthropic · merges/day · Jan–Sep 2026 · peak
+                  30,401 on Sep 9
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — OpenAI: Scaling Git (Pando)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Git + AI · looking ahead</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">Same Pressure · Different Bet</h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 920px;
+                margin: 0 0 14px;
+              ">
+              OpenAI hit agent-scale load too, and chose to
+              <strong style="color: var(--color-black)">keep Git</strong>.
+              Worth reading:
+              <a class="link-blue" href="https://openai.com/index/scaling-git-at-openai/" rel="noopener" target="_blank">OpenAI: Scaling Git at OpenAI</a>
+              (Pando).
+            </p>
+<div class="two-col" style="gap: 24px; align-items: flex-start; margin-top: 0">
+<div class="col-40">
+<div class="step-list" style="gap: 10px; margin-top: 0">
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Codex multiplied parallel work
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        More branches, pushes, fetches, and CI clones at once.
+                        Reliability on the old setup dipped under pressure.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Pando = new backend, same Git client
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Git protocol stays. Median push latency down ~5× ·
+                        nearly a petabyte of Git data served per day.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Still learn Git deeply. Then stay curious
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Anthropic rebuilt the model (Scion). OpenAI scaled the
+                        server (Pando). Your craft tonight is still branch · PR
+                        · rebase · review.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-60">
+<img alt="OpenAI article graphic: Scaling Git at OpenAI — Git branching to multiple servers" src="images/openai-scaling-git-hero.jpg" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-card);
+                    border: 1px solid var(--color-border);
+                    background: #fff;
+                  "/>
+<div style="
+                    margin-top: 8px;
+                    font-size: 11px;
+                    color: var(--color-gray-muted);
+                    text-align: center;
+                    line-height: 1.4;
+                  ">
+                  Graphic from OpenAI · Pando keeps the Git workflow · Nov 2026
+                </div>
 </div>
 </div>
 </div>
@@ -5176,7 +5262,7 @@ No direct pushes to main.
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
-<span class="eyebrow">Lab · ~30–40 min · pairs/groups</span>
+<span class="eyebrow">Lab · ~15 min · pairs/groups</span>
 <h2>Lab: Recover a Messy Repo</h2>
 <p style="
                 font-size: 15px;
@@ -5185,8 +5271,8 @@ No direct pushes to main.
                 max-width: 720px;
                 margin: 0 0 22px;
               ">
-              No empty-repo ceremony. Run the setup script, then clean history.
-              Details in <code>lab/README.md</code>.
+              No empty-repo ceremony. Clone the prepared messy repo, rebase
+              through the conflict. Details in <code>LAB.md</code> in that repo.
             </p>
 <div class="two-col" style="gap: 36px; align-items: flex-start; margin-top: 0">
 <div class="col-60">
@@ -5215,30 +5301,20 @@ No direct pushes to main.
 </div>
 </div>
 </div>
-<div class="step-item" style="padding: 14px 18px">
-<span class="step-num">03</span>
-<div>
-<div class="step-text" style="font-size: 16px">
-                        Optional: push branch · open a PR
-                      </div>
-<div class="step-sub">
-                        Add a GitHub remote if you want the full loop
-                      </div>
-</div>
-</div>
 <div class="step-item" style="
                       padding: 14px 18px;
                       border-color: var(--color-primary);
                       background: rgba(94, 149, 255, 0.04);
                     ">
-<span class="step-num">04</span>
+<span class="step-num">03</span>
 <div>
 <div class="step-text" style="font-size: 16px">
-                        Stretch: worktree hotfix
+                        Stretch if time: PR or worktree hotfix
                       </div>
 <div class="step-sub">
-<code>git worktree add</code> · fix typo on
-                        <code>hotfix/typo</code> · remove worktree
+                        Push + open a PR, or
+                        <code>git worktree add</code> for
+                        <code>hotfix/typo</code>
                       </div>
 </div>
 </div>
@@ -5272,7 +5348,7 @@ No direct pushes to main.
 <div>✓ Feature rebases cleanly onto main</div>
 <div>✓ No conflict markers left behind</div>
 <div>✓ You can say when <em>not</em> to rebase</div>
-<div>✓ (Stretch) Hotfix via worktree</div>
+<div>✓ (Stretch) PR or worktree hotfix</div>
 </div>
 </div>
 </div>
@@ -5292,6 +5368,13 @@ No direct pushes to main.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
+                  Rebase a feature onto <code>main</code>, resolve the conflict,
+                  and know when <em>not</em> to rebase a shared branch.
+                </p>
+</div>
+<div class="recap-takeaway">
+<span class="mark">→</span>
+<p>
                   After <code>git push</code>, CI can test and build. Green
                   checks before merge.
                 </p>
@@ -5299,26 +5382,20 @@ No direct pushes to main.
 <div class="recap-takeaway">
 <span class="mark">→</span>
 <p>
-                  AI writes fast; Git keeps it reviewable: 
-                  <code>diff</code> and <code>add -p</code> before you commit.
-                </p>
-</div>
-<div class="recap-takeaway">
-<span class="mark">→</span>
-<p>
-                  You own the PR, not the model. Small, reviewable commits win.
+                  AI writes fast; Git keeps it reviewable:
+                  <code>diff</code> and <code>add -p</code>. You own the PR.
                 </p>
 </div>
 </div>
 <div class="recap-phrases">
 <div class="recap-phrase">
+Rebase, then resolve.
+              </div>
+<div class="recap-phrase">
 Branch before the agent.
               </div>
 <div class="recap-phrase">
 Diff before you push.
-              </div>
-<div class="recap-phrase">
-Never commit blind.
               </div>
 </div>
 </div>
@@ -5329,7 +5406,7 @@ Never commit blind.
     ══════════════════════════════════════════════════════ -->
 <section data-background-color="#ffffff">
 <div class="slide-inner top">
-<span class="eyebrow">For next week</span>
+<span class="eyebrow">This week</span>
 <h2>Homework: Practice the Hard Parts</h2>
 <div class="two-col" style="
                 gap: 36px;
@@ -5397,7 +5474,7 @@ Never commit blind.
                       line-height: 1.4;
                     ">
 <div>✓ Protect <code>main</code> on a personal repo</div>
-<div>✓ Read the Anthropic Scion article end-to-end</div>
+<div>✓ Read Anthropic Scion + OpenAI Pando articles</div>
 <div>✓ Optional: minimal GitHub Actions workflow</div>
 </div>
 </div>
@@ -5451,7 +5528,7 @@ Never commit blind.
                   justify-content: center;
                   gap: 14px;
                 ">
-<a href="https://drublic.github.io/dl-school-git/?lang=en" rel="noopener" target="_blank" style="
+<a href="https://drublic.github.io/dl-school-git/" rel="noopener" target="_blank" style="
                     display: block;
                     background: #fff;
                     padding: 14px;
@@ -5474,7 +5551,7 @@ Never commit blind.
                     max-width: 220px;
                   ">
                     Scan for the slides<br/>
-<a class="link-blue" href="https://drublic.github.io/dl-school-git/?lang=en" rel="noopener" target="_blank" style="font-size: 11px">drublic.github.io/dl-school-git</a>
+<a class="link-blue" href="https://drublic.github.io/dl-school-git/" rel="noopener" target="_blank" style="font-size: 11px">drublic.github.io/dl-school-git</a>
 </div>
 </div>
 </div>
@@ -5699,13 +5776,13 @@ Never commit blind.
                   3. Clean the history (after rotating)
                 </div>
 <div class="code-block" style="font-size: 11.5px; padding: 12px 14px">
-<span class="c-gray"># Install git-filter-repo</span>
+<span class="c-gray"># Install git-filter-repo (macOS: brew · else: pip)</span>
 <span class="c-green">$ brew install git-filter-repo</span>
 <span class="c-gray"># Remove the file from history</span>
 <span class="c-green">$ git filter-repo --path .env --invert-paths</span>
-<span class="c-gray"># Or replace just the string</span>
-<span class="c-green">$ git filter-repo --replace-text &lt;(echo
-                    "sk-ant-xxx==&gt;REMOVED")</span>
+<span class="c-gray"># Or replace a string via a replacements file</span>
+<span class="c-green">$ echo "sk-ant-xxx==&gt;REMOVED" &gt; replacements.txt</span>
+<span class="c-green">$ git filter-repo --replace-text replacements.txt</span>
 <span class="c-gray"># Force push (rewrites the repo)</span>
 <span class="c-green">$ git push origin main --force</span>
 </div>
@@ -5734,20 +5811,18 @@ Never commit blind.
 <h2 class="copyright-title">Copyright</h2>
 <div class="copyright-body">
 <p>
-                Dieses Werk ist urheberrechtlich geschützt und nur für den
-                persönlichen Gebrauch im Rahmen der Weiterbildung der Digitale
-                Leute School bestimmt.
+                This work is protected by copyright and is intended for personal
+                use within Digitale Leute School training only.
               </p>
 <p>
-                Die durch die Urheberschaft begründeten Rechte (u. a.
-                Vervielfältigung, Verbreitung, Übersetzung, Nachdruck) bleiben
-                dem Urheber vorbehalten. Das Werk oder Teile daraus dürfen nicht
-                ohne schriftliche Genehmigung der Digitale Leute School
-                reproduziert oder unter Verwendung elektronischer Systeme
-                verarbeitet, vervielfältigt oder verbreitet werden.
+                All rights reserved by the authors (including reproduction,
+                distribution, translation, and reprint). The work or parts of it
+                may not be reproduced, processed, copied, or distributed without
+                written permission from Digitale Leute School, including via
+                electronic systems.
               </p>
 <p class="copyright-footer">
-                © Digitale Leute School &amp; Trainer:innen<br/>
+                © Digitale Leute School &amp; trainers<br/>
                 DL Education GmbH<br/>
                 Ubierring 43<br/>
                 50678 Köln

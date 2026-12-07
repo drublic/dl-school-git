@@ -14,7 +14,7 @@ Reveal.js deck for Digitale Leute School · New Batch 11/2026 · Git & GitHub.
 - Respect pre-commit / pre-push hooks when present; fix failures instead of skipping hooks.
 - After finishing: leave a clean working tree, or clearly say what is still WIP.
 - Open a PR for reviewable work; link Issues with `Fixes #n` when relevant.
-- For this workshop’s live practices, prefer the participant handout repo `git-warmup` (or `lab/messy-app` for the recovery lab). Do not invent a new demo repo unless asked.
+- For this workshop’s live practices, prefer the participant handout repo `git-warmup`. For the recovery lab, prefer `https://github.com/drublic/dl-school-git-messy` (instructions: `LAB.md` in that repo; or regenerate via `lab/setup-messy-repo.sh` → `lab/messy-app`). Do not invent a new demo repo unless asked.
 
 ## Repo map
 

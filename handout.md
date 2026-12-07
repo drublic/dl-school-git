@@ -2,7 +2,7 @@
 
 **Course:** New Batch 11/2026 · AI Software Engineering  
 **Session:** Git & GitHub · Mon, 7 Dec 2026 · 18:00–21:00 CET  
-**TrainerIn:** Hans Reinl
+**Trainer:** Hans Reinl
 
 **Please do this before we meet.**
 
@@ -97,4 +97,4 @@ ssh -T git@github.com
 
 ---
 
-See you Tuesday.
+See you tonight.

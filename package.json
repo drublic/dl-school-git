@@ -1,5 +1,5 @@
 {
-  "name": "dl-git-github-versionskontrolle",
+  "name": "dl-git-github",
   "private": true,
   "scripts": {
     "start": "serve . -p 1337",
