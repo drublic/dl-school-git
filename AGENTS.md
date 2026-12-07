@@ -1,6 +1,6 @@
 # DL Git workshop
 
-Reveal.js deck for Digitale Leute School · New Batch 10/2026 · Git & GitHub.
+Reveal.js deck for Digitale Leute School · New Batch 11/2026 · Git & GitHub.
 
 ## Git
 
@@ -18,7 +18,7 @@ Reveal.js deck for Digitale Leute School · New Batch 10/2026 · Git & GitHub.
 
 ## Repo map
 
-- `index.html` — English deck (source of truth for New Batch 10/2026)
+- `index.html` — English deck (source of truth for New Batch 11/2026)
 - `legacy/` — previous bilingual EN↔DE deck
 - `handout.md` — pre-work for participants
 - `lab/` — messy-repo lab script + README
