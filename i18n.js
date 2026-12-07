@@ -26,8 +26,6 @@
     ".analogy-label",
     ".analogy-title",
     ".analogy-desc",
-    ".recap-phrase",
-    ".recap-takeaway p",
     ".big-quote",
     ".layer-title",
     ".layer-desc",
