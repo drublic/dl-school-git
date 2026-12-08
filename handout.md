@@ -1,7 +1,7 @@
 # Git workshop — pre-session handout
 
 **Course:** New Batch 11/2026 · AI Software Engineering  
-**Session:** Git & GitHub · Mon, 7 Dec 2026 · 18:00–21:00 CET  
+**Session:** Git & GitHub · Thu, 10 Dec 2026 · 18:00–21:00 CET  
 **Trainer:** Hans Reinl
 
 **Please do this before we meet.**

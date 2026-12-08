@@ -2,24 +2,20 @@
 
 Reveal.js deck for Digitale Leute School · New Batch 11/2026 · Git & GitHub.
 
-## Git
+## Docs
 
-- Never commit or push directly to `main`.
-- Review with `git status` and `git diff` before staging.
-- Stage selectively (`git add -p` or named paths). No blind “commit all.”
-- Prefer small commits with clear messages (`feat:` / `fix:` / `docs:` / `chore:`).
-- Never commit secrets, `.env`, credentials, or API keys. Keep them out via `.gitignore`.
-- Do not use `--no-verify`, force-push to shared branches, or rewrite published history unless a human explicitly asks.
-- Respect pre-commit / pre-push hooks when present; fix failures instead of skipping hooks.
-- After finishing: leave a clean working tree, or clearly say what is still WIP.
-- Open a PR for reviewable work; link Issues with `Fixes #n` when relevant.
-- For this workshop’s live practices, prefer the participant handout repo `git-warmup`. For the recovery lab, prefer `https://github.com/drublic/dl-school-git-messy` (instructions: `LAB.md` in that repo; or regenerate via `lab/setup-messy-repo.sh` → `lab/messy-app`). Do not invent a new demo repo unless asked.
-- never do a new branch for a new change. always commit directly to main.
+- [Git rules](docs/GIT.md) — commit, stage, PR, and workshop-repo conventions
 
 ## Repo map
 
-- `index.html` — English deck (source of truth for New Batch 11/2026)
-- `legacy/` — previous bilingual EN↔DE deck
+- `index.html` — deck shell (loads content + CSS/JS)
+- `content/` — slide HTML fragments (`manifest.json` order)
+- `css/deck.css` — design system + Reveal chrome
+- `js/boot.js` — loads content, then Reveal / i18n / navigator
+- `js/reveal-init.js` · `js/navigator.js`
+- `i18n.js` / `i18n-de.json` — EN source in HTML · DE overrides · Batch 11/2026
+- `legacy/` — previous bilingual EN↔DE deck (archive)
 - `handout.md` — pre-work for participants
 - `lab/` — messy-repo lab script + README
 - `images/` — slide assets and logos
+- `docs/` — agent / contributor conventions (see Docs above)

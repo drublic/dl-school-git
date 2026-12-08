@@ -1,0 +1,373 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Block 06
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">How teams work together</p>
+<h1 class="section-break-title">
+              Collaboration: <span class="u">Branches &amp; PRs</span>
+</h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 14 — Branch workflow & pull requests
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 06 · Collaboration</span>
+<h2>The Branch Workflow: Step by Step</h2>
+<div class="two-col" style="gap: 40px; align-items: flex-start">
+<div class="col-50">
+<div class="step-list" style="margin-top: 0">
+<div class="step-item">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">
+                        Create a branch &amp; switch to it
+                      </div>
+<div class="step-sub">
+<code>git switch -c feature/contact-form</code>
+</div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">
+                        Build &amp; commit
+                      </div>
+<div class="step-sub">Several commits on the branch</div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">
+                        Push the branch to GitHub
+                      </div>
+<div class="step-sub">
+<code>git push -u origin feature/contact-form</code>
+</div>
+</div>
+</div>
+<div class="step-item is-accent">
+<span class="step-num">04</span>
+<div>
+<div class="step-text">
+                        Open a pull request
+                      </div>
+<div class="step-sub">
+                        "Compare &amp; pull request" → description, reviewers
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">05</span>
+<div>
+<div class="step-text">
+                        Code review &amp; merge
+                      </div>
+<div class="step-sub">
+                        Work in the feedback, then merge into main
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50" style="
+                  display: flex;
+                  align-items: flex-start;
+                  justify-content: center;
+                ">
+<img alt="GitHub Pull Request" src="images/github-pull-request.png" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-strong);
+                    border: 1px solid var(--color-border);
+                  "/>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — git switch (preferred for branches)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top">
+<span class="eyebrow">Bonus · checkout vs switch (skip if short on time)</span>
+<h2><code>git switch</code>: Prefer This for Branches</h2>
+<div class="two-col" style="gap: 28px; margin-top: var(--space-sm)">
+<div class="col-50">
+<p style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.55;
+                    margin: 0 0 14px;
+                  ">
+                  <code>git checkout</code> does too many jobs, switch
+                  branches, restore files, detach HEAD. Easy to confuse.
+                  Since Git 2.23, <strong style="color: var(--color-black)">use
+                  <code>git switch</code> for everyday branch navigation</strong>, one clear purpose, safer defaults.
+                </p>
+<div class="step-list" style="margin-top: 0; gap: 10px">
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">01</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Switch to an existing branch
+                      </div>
+<div class="step-sub">
+<code>git switch main</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">02</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Create &amp; switch (−c, not −b)
+                      </div>
+<div class="step-sub">
+<code>git switch -c feature/contact-form</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 12px 16px">
+<span class="step-num" style="font-size: 13px">03</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Jump back to the previous branch
+                      </div>
+<div class="step-sub">
+<code>git switch -</code>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-gray-muted);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  Old → new
+                </div>
+<div class="code-block" style="font-size: 12px; margin-bottom: 14px">
+<span class="c-gray"># create + switch</span>
+<span class="c-red">$ git checkout -b feature/foo</span>
+<span class="c-green">$ git switch -c feature/foo</span>
+<span class="c-gray"># switch branch</span>
+<span class="c-red">$ git checkout main</span>
+<span class="c-green">$ git switch main</span>
+<span class="c-gray"># previous branch</span>
+<span class="c-red">$ git checkout -</span>
+<span class="c-green">$ git switch -</span>
+</div>
+<div style="
+                    background: var(--color-gray-light);
+                    border-radius: var(--radius-md);
+                    padding: 14px 16px;
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    line-height: 1.5;
+                  ">
+<strong style="color: var(--color-black)">When to use <code>git checkout</code>:</strong>
+                  restore a file, inspect an old commit, or legacy docs. For
+                  “change branch” day-to-day, prefer <code>git switch</code>.
+                </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 15 — Merge conflicts
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Block 06 · Collaboration</span>
+<h2>Merge Conflicts: Not a Disaster</h2>
+<p class="speaker-lead conflict-lead">
+              Git marks <strong>both</strong> versions. You choose one — or
+              combine them — then commit. The file isn’t broken; it’s waiting.
+            </p>
+<div class="conflict-layout">
+<div class="conflict-viz">
+<div class="conflict-viz-label">In the file</div>
+<div class="conflict-file" aria-hidden="true">
+<div class="conflict-line is-marker is-start">
+<span class="conflict-code">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+<span class="conflict-tag">Current</span>
+</div>
+<div class="conflict-line is-ours">
+<span class="conflict-code">background: #5E95FF;</span>
+</div>
+<div class="conflict-line is-divider">
+<span class="conflict-code">=======</span>
+</div>
+<div class="conflict-line is-theirs">
+<span class="conflict-code">background: #FED35B;</span>
+</div>
+<div class="conflict-line is-marker is-end">
+<span class="conflict-code">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/new-colors</span>
+<span class="conflict-tag">Incoming</span>
+</div>
+</div>
+<div class="conflict-legend">
+<span class="conflict-legend-item is-ours">Your branch</span>
+<span class="conflict-legend-item is-theirs">Their branch</span>
+<span class="conflict-legend-item is-marker">Markers to delete</span>
+</div>
+</div>
+<div class="conflict-steps">
+<div class="conflict-viz-label">What you do</div>
+<div class="step-list compact conflict-step-list">
+<div class="step-item">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">Same line, two edits</div>
+<div class="step-sub">
+                        Two branches changed the <em>same line</em> differently —
+                        Git can’t guess.
+                      </div>
+</div>
+</div>
+<div class="step-item is-accent">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">Choose or combine</div>
+<div class="step-sub">
+                        Delete the markers, keep the right code →
+                        <code>git add</code> → commit
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">Editor one-click</div>
+<div class="step-sub">
+                        VS Code / Cursor: Accept Current · Incoming · both
+                      </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         PRACTICE — git-warmup: PR + intentional conflict
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top practice-slide">
+<div class="practice-layout">
+<div class="practice-copy">
+<h2 class="practice-title">Practice.</h2>
+<div class="practice-meta">
+<div class="practice-meta-block">
+<span class="label">Live · 10 minutes · pairs ok:</span>
+                    Branch → PR → conflict on <code>git-warmup</code>
+<span class="detail">Same handout repo. Don’t ship straight to
+                      <code>main</code>.</span>
+</div>
+<div class="practice-meta-block">
+<span class="label">Tools:</span> Terminal · GitHub PRs · editor
+                    merge UI
+                  </div>
+</div>
+</div>
+<aside class="practice-card">
+<div class="practice-check-list">
+<div class="practice-check-item">
+<span class="check"></span><span><code>cd git-warmup</code> · <code>git switch main</code> ·
+                      <code>git pull</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git switch -c feature/session-note</code> → edit
+                      <code>NOTES.md</code> → commit →
+                      <code>git push -u origin HEAD</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>On GitHub: open a PR → review Files changed →
+                      <strong>Merge</strong> → locally
+                      <code>git switch main &amp;&amp; git pull</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>Conflict drill: branch
+                      <code>conflict/a</code> changes the first line of
+                      <code>NOTES.md</code> → commit</span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>From <code>main</code>: branch
+                      <code>conflict/b</code> changes the <strong>same line</strong>
+                      differently → commit →
+                      <code>git merge conflict/a</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>Resolve markers (Accept Current / Incoming / both) →
+                      <code>git add</code> → <code>git commit</code></span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Why not commit on main
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 06 · Collaboration · Advanced</span>
+<h2>Protect Main Like Production</h2>
+<div class="two-col" style="gap: 36px; margin-top: var(--space-sm)">
+<div class="col-50">
+<div class="step-list">
+<div class="step-item">
+<span class="step-num">🔒</span>
+<div>
+<div class="step-text">Branch protection rules</div>
+<div class="step-sub">
+                        Require PR · require review · require green CI · block
+                        force-push
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">👀</span>
+<div>
+<div class="step-text">CODEOWNERS</div>
+<div class="step-sub">
+                        Auto-request reviewers for paths you care about
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">🚫</span>
+<div>
+<div class="step-text">No direct pushes to main</div>
+<div class="step-sub">
+                        Even solo projects: practice the habit, future you (and
+                        AI) will thank you
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div class="code-block" style="font-size: 12px">
+<span class="c-gray"># Settings → Branches → Add rule</span>
+<span class="c-white">Branch name pattern: main</span>
+<span class="c-green">✓ Require a pull request before merging</span>
+<span class="c-green">✓ Require status checks to pass</span>
+<span class="c-green">✓ Do not allow bypassing the above</span>
+<span class="c-red">✗ Allow force pushes</span>
+</div>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,322 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Block 01
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">
+              From the beginning: why manage source code at all
+            </p>
+<h1 class="section-break-title">
+              Why <span class="u">Version Control</span>?
+            </h1>
+</div>
+</section><section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 01 · Why version control?</span>
+<h2>Look Familiar?</h2>
+<div class="two-col look-familiar" style="gap: 40px; margin-top: 12px">
+<div class="col-50">
+<div class="look-familiar-files">
+<div>📄 website.html</div>
+<div>📄 website_new.html</div>
+<div>📄 website_new2.html</div>
+<div>📄 website_final.html</div>
+<div>📄 website_final_v2.html</div>
+<div class="look-familiar-bad">
+                    📄 website_FINAL_really_final.html
+                  </div>
+<div class="look-familiar-muted">
+                    📄 website_backup_old.html
+                  </div>
+<div class="look-familiar-muted">
+                    📄 website_copy_from_max.html
+                  </div>
+</div>
+</div>
+<div class="col-50">
+<div class="step-list look-familiar-problems">
+<div class="step-item">
+<span class="step-num">❓</span>
+<div>
+<div class="step-text">
+                        Which version is the right one?
+                      </div>
+<div class="step-sub">
+                        And what was the difference between v1 and v2 again?
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">😱</span>
+<div>
+<div class="step-text">Feature deleted, no way back</div>
+<div class="step-sub">
+                        Ctrl+Z only gets you as far as the last save
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">🙅</span>
+<div>
+<div class="step-text">
+                        Working together? Nearly impossible
+                      </div>
+<div class="step-sub">Who changed what, and when?</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 01 · Why version control?</span>
+<h2>Why Are We Here?</h2>
+<p class="speaker-lead">
+              Before any command: software is text that changes every day.
+              <strong>Version control</strong>
+              is how you keep those changes intentional, whether you build
+              alone or with a team.
+            </p>
+<div class="why-grid">
+<div class="why-card">
+<div class="principle-title">
+                  Solo work still needs history
+                </div>
+<div class="principle-desc">
+                  Yesterday’s “almost finished” version disappears without a
+                  trail. Git is a time machine for <em>your</em> project, not
+                  only for big engineering teams.
+                </div>
+</div>
+<div class="why-card">
+<div class="principle-title">
+                  Collaboration needs a shared truth
+                </div>
+<div class="principle-desc">
+                  Who changed what, when, and why? Pull requests and reviews
+                  only work if everyone shares the same history.
+                </div>
+</div>
+<div class="why-card">
+<div class="principle-title">
+                  AI makes this more important
+                </div>
+<div class="principle-desc">
+                  Models rewrite fast. Git lets you keep the good parts, undo
+                  the rest, and show others what changed, on purpose.
+                </div>
+</div>
+<div class="why-card is-accent">
+<div class="principle-title">
+                  Habit &gt; heroics
+                </div>
+<div class="principle-desc">
+                  You don’t need to memorize every flag today.
+                  <strong>Practice makes perfect</strong>, and when you forget a command, ask the AI how it went last
+                  time. Doing it often beats watching once.
+                </div>
+</div>
+</div>
+</div>
+</section><section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 01 · Context · 60 seconds</span>
+<h2>Git Became the Default</h2>
+<p style="
+                font-size: 16px;
+                line-height: 1.55;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 22px;
+              ">
+              Before 2005: centralized tools (CVS, SVN). After BitKeeper’s
+              license fight, Linus Torvalds built <strong style="color: var(--color-black)">Git</strong>
+              in days. Distributed, fast, offline-capable. Still the industry default.
+            </p>
+<div class="step-list" style="gap: 12px; max-width: 820px">
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">→</span>
+<div>
+<div class="step-text">You don’t need the museum tour tonight</div>
+<div class="step-sub">
+                    Setup &amp; install live in <code>handout.md</code>. We spend
+                    time on the model, collaboration, and recovery.
+                  </div>
+</div>
+</div>
+<div class="step-item" style="padding: 16px 20px">
+<span class="step-num">→</span>
+<div>
+<div class="step-text">Git is how teams (and agents) share history</div>
+<div class="step-sub">
+                    Remotes + PRs turn a personal time machine into a review
+                    surface.
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</section><section data-background-color="#151616">
+<div class="slide-inner">
+<div style="max-width: 820px">
+<span class="eyebrow" style="color: var(--color-primary)">Why it matters for you</span>
+<h1 style="
+                  color: #fff;
+                  font-size: 40px;
+                  margin: 12px 0 0;
+                  line-height: 1.15;
+                  letter-spacing: -0.02em;
+                ">
+                You Ship with Git —<br/>
+                With People, and with AI.
+              </h1>
+<div class="divider"></div>
+<p style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 16px;
+                  line-height: 1.5;
+                  max-width: 640px;
+                  margin: 0 0 18px;
+                ">
+                Not another CLI to memorize, a shared way of working that
+                shows up in every real software job.
+              </p>
+              <div class="upside-grid">
+                <div class="upside-card">
+                  <div class="upside-card-title">Broken? Go back.</div>
+                  <div class="upside-card-desc">
+                    A working version from an hour ago is one checkout away, 
+                    whether you broke it, or the AI did.
+                  </div>
+                </div>
+                <div class="upside-card">
+                  <div class="upside-card-title">AI rewrites · you decide</div>
+                  <div class="upside-card-desc">
+                    Models can touch dozens of files in seconds. Diff, keep the
+                    good hunks, throw the rest away, on purpose.
+                  </div>
+                </div>
+                <div class="upside-card">
+                  <div class="upside-card-title">Try it on a branch</div>
+                  <div class="upside-card-desc">
+                    Experiment freely without touching the version that still
+                    works. Merge only when you’re happy.
+                  </div>
+                </div>
+                <div class="upside-card">
+                  <div class="upside-card-title">One link, full story</div>
+                  <div class="upside-card-desc">
+                    “Send me the project” stops meaning a zip of mystery files.
+                    History, messages, and who changed what, shareable.
+                  </div>
+                </div>
+              </div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Git as a time machine
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 01 · Why version control?</span>
+<h2>Git Is Your Time Machine</h2>
+<div class="analogy-row">
+<div class="analogy-card">
+<span class="analogy-icon">⏪</span>
+<div class="analogy-label">Safety net</div>
+<div class="analogy-title">Go back anytime</div>
+<div class="analogy-desc">
+                  Every commit is a checkpoint, you can usually recover a
+                  working version from earlier tonight
+                </div>
+</div>
+<div class="analogy-card">
+<span class="analogy-icon">🌿</span>
+<div class="analogy-label">Parallel worlds</div>
+<div class="analogy-title">Branches</div>
+<div class="analogy-desc">
+                  Experiment in a branch, the original stays untouched
+                </div>
+</div>
+<div class="analogy-card">
+<span class="analogy-icon">👥</span>
+<div class="analogy-label">Teamwork</div>
+<div class="analogy-title">Who, what, when</div>
+<div class="analogy-desc">
+                  A complete history, every change is traceable and attributed
+                </div>
+</div>
+</div>
+<div class="big-quote" style="margin-top: 28px; font-size: 20px">
+              Git doesn't store files, it stores <strong>snapshots</strong> of
+              your project.
+            </div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Why Git for vibe / AI coding
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 01 · Why version control?</span>
+<h2>Why Git Matters Even More with AI</h2>
+<p style="
+                font-size: 16px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 32px;
+              ">
+              Cursor and Claude Code rewrite files in seconds. Without Git you
+              can’t review, roll back, or share safely, the model moves fast;
+              <strong style="color: var(--color-black)">Git is your undo and review surface</strong>.
+            </p>
+<div class="step-list" style="margin-top: 0; gap: 16px; max-width: 920px">
+<div class="step-item" style="padding: 22px 26px; gap: 22px; align-items: center">
+<span class="step-num" style="font-size: 36px; min-width: 52px; line-height: 1">01</span>
+<div>
+<div class="step-text" style="font-size: 20px">
+                    Branch before the agent runs
+                  </div>
+<div class="step-sub" style="font-size: 15px; margin-top: 6px">
+                    Isolate experiments. <code>main</code> stays shippable while
+                    the model explores.
+                  </div>
+</div>
+</div>
+<div class="step-item" style="padding: 22px 26px; gap: 22px; align-items: center">
+<span class="step-num" style="font-size: 36px; min-width: 52px; line-height: 1">02</span>
+<div>
+<div class="step-text" style="font-size: 20px">
+                    Commit after every working change
+                  </div>
+<div class="step-sub" style="font-size: 15px; margin-top: 6px">
+                    Small checkpoints beat one giant “AI did stuff” commit at
+                    midnight.
+                  </div>
+</div>
+</div>
+<div class="step-item" style="
+                  padding: 22px 26px;
+                  gap: 22px;
+                  align-items: center;
+                  border-color: var(--color-primary);
+                  background: rgba(94, 149, 255, 0.06);
+                ">
+<span class="step-num" style="font-size: 36px; min-width: 52px; line-height: 1">03</span>
+<div>
+<div class="step-text" style="font-size: 20px">
+                    Diff before you push, you own the PR
+                  </div>
+<div class="step-sub" style="font-size: 15px; margin-top: 6px">
+                    Read <code>git diff</code>. Stage with
+                    <code>git add -p</code> if needed. Never “commit all”
+                    blindly.
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</section>

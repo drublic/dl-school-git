@@ -1,0 +1,509 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Git + AI
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">Keep the model’s output reviewable</p>
+<h1 class="section-break-title">
+              Git + <span class="u">AI</span>
+            </h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 17 — Git + AI: the vibe coder workflow
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI</span>
+<h2>Branch First, Commit Small</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 720px;
+                margin: 0 0 20px;
+              ">
+              One rule:
+              <strong style="color: var(--color-black)">branch before the agent, <code>git add -p</code> after, never
+                commit blind.</strong>
+</p>
+<div class="layer-stack" style="margin-top: 0">
+<div class="layer-item frontend">
+<div class="layer-icon">🌿</div>
+<div>
+<div class="layer-title">Branch before the agent runs</div>
+<div class="layer-desc">
+<code>git switch -c agent/feature-x</code>, keep
+                    <code>main</code> clean while the model explores.
+                  </div>
+</div>
+</div>
+<div class="layer-item backend">
+<div class="layer-icon">👀</div>
+<div>
+<div class="layer-title">Diff &amp; stage selectively</div>
+<div class="layer-desc">
+<code>git diff</code> then <code>git add -p</code>, you own
+                    every chunk that enters the commit.
+                  </div>
+</div>
+</div>
+<div class="layer-item database">
+<div class="layer-icon">💾</div>
+<div>
+<div class="layer-title">Commit small, reviewable chunks</div>
+<div class="layer-desc">
+                    After each change that <em>works</em>, not one giant dump
+                    at the end of the day.
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — AI + Git hygiene
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI</span>
+<h2>Keep AI Output Under Git Control</h2>
+<div style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                margin-top: var(--space-sm);
+              ">
+<div style="
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                  padding: 20px 18px;
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 8px">
+                  Cursor
+                </div>
+<div style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.45;
+                  ">
+                  Agent edits = normal file changes. Stage selectively, never
+                  “commit all” blindly.
+                </div>
+</div>
+<div style="
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                  padding: 20px 18px;
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 8px">
+                  Claude Code
+                </div>
+<div style="
+                    font-size: 14px;
+                    color: var(--color-gray-text);
+                    line-height: 1.45;
+                  ">
+                  It can draft a commit message; you still run
+                  <code>git diff</code> and approve.
+                </div>
+</div>
+</div>
+<div style="
+                margin-top: 16px;
+                padding: 18px 20px;
+                border-radius: var(--radius-md);
+                border: 1px solid rgba(94, 149, 255, 0.35);
+                background: rgba(94, 149, 255, 0.08);
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+              ">
+<p class="principle-desc" style="margin:0">
+              Prefer a real Git workflow on your machine over “magic sync” in
+              hosted builders. Branch → change → small commits → push, you stay
+              in control of what lands in history.
+              </p>
+</div>
+<div class="code-block" style="
+                margin-top: 22px;
+                font-size: 13px;
+                line-height: 1.75;
+                padding: 20px 24px;
+              ">
+<span class="c-gray"># Before letting an agent roam</span>
+<span class="c-green">$ git status &amp;&amp; git stash -u</span>
+<span class="c-gray"># clean slate / park WIP</span>
+<span class="c-green">$ git switch -c agent/feature-x</span>
+<span class="c-gray"># After the agent finishes</span>
+<span class="c-green">$ git diff</span>
+<span class="c-green">$ git add -p</span>
+<span class="c-gray"># stage hunks, not the whole tree</span>
+<span class="c-green">$ git commit -m "feat: …"</span>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Pre-push hooks
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI · safety net</span>
+<h2>Pre-Push Hooks Catch What Agents Miss</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 760px;
+                margin: 0 0 18px;
+              ">
+              A <strong style="color: var(--color-black)">pre-push</strong> hook
+              runs on your machine before anything leaves for GitHub. Lint, tests,
+              secret scans: the last gate when an agent just “committed everything.”
+            </p>
+<div class="two-col" style="gap: 28px; align-items: flex-start">
+<div class="col-50">
+<div class="step-list" style="gap: 12px; margin-top: 0">
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">Block the dangerous push</div>
+<div class="step-sub">
+                        Fail CI locally · reject <code>.env</code> / known secret
+                        patterns · refuse force-push to <code>main</code>
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">Keep it fast and boring</div>
+<div class="step-sub">
+                        Lint + unit tests you trust. Save the full suite for CI.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">Don’t let the agent skip it</div>
+<div class="step-sub">
+                        Ban <code>--no-verify</code> in
+                        <code>AGENTS.md</code> / team norms.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div class="code-block" style="font-size: 12px; line-height: 1.65">
+<span class="c-gray"># .husky/pre-push (or .git/hooks/pre-push)</span>
+<span class="c-green">#!/usr/bin/env sh</span>
+<span class="c-green">npm run lint</span>
+<span class="c-green">npm test -- --passWithNoTests</span>
+<span class="c-gray"># optional: refuse if .env is in commits being pushed</span>
+<span class="c-green">if git diff --name-only origin/main..HEAD | grep -E '(^|/)\.env(\.|$)'; then</span>
+<span class="c-red">  echo "Refusing to push .env"; exit 1</span>
+<span class="c-green">fi</span>
+</div>
+<p style="
+                    margin-top: 12px;
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    line-height: 1.45;
+                  ">
+                  Tools:
+                  <a class="link-blue" href="https://typicode.github.io/husky/" rel="noopener" target="_blank">Husky</a>,
+                  <a class="link-blue" href="https://github.com/evilmartians/lefthook" rel="noopener" target="_blank">lefthook</a>,
+                  <a class="link-blue" href="https://pre-commit.com/" rel="noopener" target="_blank">pre-commit</a>,
+                  or a plain
+                  <a class="link-blue" href="https://git-scm.com/docs/githooks#_pre_push" rel="noopener" target="_blank">Git pre-push</a>
+                  hook. Same idea either way.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — AGENTS.md git rules
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 07 · Git + AI · lasting instructions</span>
+<h2>Put Git Rules in <code>AGENTS.md</code></h2>
+<p class="speaker-lead" style="max-width: 720px; margin-bottom: 18px">
+              Agents read repo instructions. Write the hygiene once; every
+              session inherits it.
+            </p>
+<div style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px 16px;
+                max-width: 920px;
+              ">
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Branch first
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  Never commit or push to <code>main</code>. Start with
+                  <code>git switch -c agent/&lt;topic&gt;</code>.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Review before stage
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+<code>git status</code> + <code>git diff</code>, then
+                  <code>git add -p</code>. No blind “commit all.”
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Small, clear commits
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+<code>feat:</code> / <code>fix:</code> / <code>docs:</code>.
+                  One idea per commit when you can.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Never ship secrets
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  No <code>.env</code>, keys, or credentials. Keep
+                  <code>.gitignore</code> honest.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Respect the gates
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  No <code>--no-verify</code>. No force-push to shared branches
+                  unless a human asks.
+                </div>
+</div>
+<div style="
+                  padding: 14px 16px;
+                  background: var(--color-gray-light);
+                  border: 1px solid var(--color-border);
+                  border-radius: var(--radius-md);
+                ">
+<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px">
+                  Leave it reviewable
+                </div>
+<div style="font-size: 13px; color: var(--color-gray-text); line-height: 1.4">
+                  Clean tree or say what’s WIP. Open a PR; use
+                  <code>Fixes #n</code> when it fits.
+                </div>
+</div>
+</div>
+<p style="
+                margin: 16px 0 0;
+                font-size: 13px;
+                color: var(--color-gray-muted);
+                max-width: 920px;
+              ">
+              Example in this workshop:
+              <code>AGENTS.md</code> · paste a <code>## Git</code> section into
+              every repo agents will touch.
+            </p>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — The future awaits
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Git + AI · looking ahead</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">The Future Awaits</h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 920px;
+                margin: 0 0 14px;
+              ">
+              AI may change <em>how much</em> source control we need in today’s
+              shape. First read:
+              <a class="link-blue" href="https://www.anthropic.com/research/redesigning-source-control" rel="noopener" target="_blank">Anthropic: Redesigning source control</a>
+              (Scion).
+            </p>
+<div class="two-col" style="gap: 24px; align-items: flex-start; margin-top: 0">
+<div class="col-40">
+<div class="step-list" style="gap: 10px; margin-top: 0">
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Coding isn’t the bottleneck. Infrastructure is
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        At Anthropic, merges jumped from ~2.5k to 30k+ per day.
+                        Source control, CI, and review strain first.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Git was built for humans (and offline clones)
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Agent fleets are always online. Huge monorepos push
+                        toward server-centric systems. Git isn’t wrong; the
+                        workload is new.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Scion isn’t a general Git replacement
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        For almost every team today, branch · PR · rebase ·
+                        review remains the craft. Tools will evolve; judgment
+                        won’t.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-60">
+<img alt="Anthropic chart: changes merged per day in the monorepo, January–September 2026, peaking at 30,401 on Sep 9" src="images/scion-merges-day.png" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-card);
+                    border: 1px solid var(--color-border);
+                    background: #fff;
+                  "/>
+<div style="
+                    margin-top: 8px;
+                    font-size: 11px;
+                    color: var(--color-gray-muted);
+                    text-align: center;
+                    line-height: 1.4;
+                  ">
+                  Chart from Anthropic · merges/day · Jan–Sep 2026 · peak
+                  30,401 on Sep 9
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — OpenAI: Scaling Git (Pando)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Git + AI · looking ahead</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">Same Pressure · Different Bet</h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 920px;
+                margin: 0 0 14px;
+              ">
+              OpenAI hit agent-scale load too, and chose to
+              <strong style="color: var(--color-black)">keep Git</strong>.
+              Worth reading:
+              <a class="link-blue" href="https://openai.com/index/scaling-git-at-openai/" rel="noopener" target="_blank">OpenAI: Scaling Git at OpenAI</a>
+              (Pando).
+            </p>
+<div class="two-col" style="gap: 24px; align-items: flex-start; margin-top: 0">
+<div class="col-40">
+<div class="step-list" style="gap: 10px; margin-top: 0">
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Codex multiplied parallel work
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        More branches, pushes, fetches, and CI clones at once.
+                        Reliability on the old setup dipped under pressure.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Pando = new backend, same Git client
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Git protocol stays. Median push latency down ~5× ·
+                        nearly a petabyte of Git data served per day.
+                      </div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 16px">
+<span class="step-num">03</span>
+<div>
+<div class="step-text" style="font-size: 15px">
+                        Still learn Git deeply. Then stay curious
+                      </div>
+<div class="step-sub" style="font-size: 13px">
+                        Anthropic rebuilt the model (Scion). OpenAI scaled the
+                        server (Pando). Your craft tonight is still branch · PR
+                        · rebase · review.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-60">
+<img alt="OpenAI article graphic: Scaling Git at OpenAI — Git branching to multiple servers" src="images/openai-scaling-git-hero.jpg" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-card);
+                    border: 1px solid var(--color-border);
+                    background: #fff;
+                  "/>
+<div style="
+                    margin-top: 8px;
+                    font-size: 11px;
+                    color: var(--color-gray-muted);
+                    text-align: center;
+                    line-height: 1.4;
+                  ">
+                  Graphic from OpenAI · Pando keeps the Git workflow · Nov 2026
+                </div>
+</div>
+</div>
+</div>
+</section>

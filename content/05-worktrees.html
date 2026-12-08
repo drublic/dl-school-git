@@ -1,0 +1,372 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION — Worktrees (+ bonus rebase)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">Parallel folders · AI-ready collaboration</p>
+<h1 class="section-break-title">
+              Worktrees for <span class="u">AI</span>
+            </h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Merge vs rebase (bonus)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top">
+<span class="eyebrow">Bonus · Rebase (not required tonight)</span>
+<h2>Merge vs Rebase: Pick Consciously</h2>
+<div class="two-col" style="gap: 28px; margin-top: var(--space-sm)">
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-accent-blue);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  Merge
+                </div>
+<div class="code-block" style="font-size: 12px">
+<span class="c-green">$ git switch main</span>
+<span class="c-green">$ git merge feature/login</span>
+</div>
+<p style="
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    margin-top: 12px;
+                    line-height: 1.5;
+                  ">
+                  Preserves exact history (including merge commits). Safest
+                  default for shared branches.
+                </p>
+</div>
+<div class="col-50">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--color-primary);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    margin-bottom: 10px;
+                  ">
+                  Rebase
+                </div>
+<div class="code-block" style="font-size: 12px">
+<span class="c-green">$ git rebase --interactive origin/main</span>
+<span class="c-gray"># pick / reword / squash / drop …</span>
+</div>
+<p style="
+                    font-size: 13px;
+                    color: var(--color-gray-text);
+                    margin-top: 12px;
+                    line-height: 1.5;
+                  ">
+                  Main use: <strong>squash WIP into clean commits</strong>
+                  before you open a PR. Also replays onto main for a linear
+                  history. <strong>Never rebase a branch others already
+                  pulled</strong> unless the team agrees.
+                </p>
+</div>
+</div>
+<div style="
+                margin-top: 18px;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 12px;
+              ">
+<div style="
+                  background: var(--color-gray-light);
+                  border-radius: var(--radius-md);
+                  padding: 14px 16px;
+                  font-size: 13px;
+                ">
+<strong>stash</strong><br/><span style="color: var(--color-gray-text)">Park WIP: <code>git stash -u</code></span>
+</div>
+<div style="
+                  background: var(--color-gray-light);
+                  border-radius: var(--radius-md);
+                  padding: 14px 16px;
+                  font-size: 13px;
+                ">
+<strong>cherry-pick</strong><br/><span style="color: var(--color-gray-text)">Lift one commit onto another branch</span>
+</div>
+<div style="
+                  background: var(--color-gray-light);
+                  border-radius: var(--radius-md);
+                  padding: 14px 16px;
+                  font-size: 13px;
+                ">
+<strong>bisect</strong><br/><span style="color: var(--color-gray-text)">Binary-search the commit that broke prod</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Git worktree
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Core · Worktrees</span>
+<h2>Git Worktree: Two Branches at Once</h2>
+<div class="panel-grid worktree-split">
+<div class="panel panel-you">
+<div class="panel-kicker is-warn">The problem</div>
+<ul class="panel-pain-list">
+<li>Mid-feature on <code>feature/login</code></li>
+<li>Prod needs a hotfix on <code>main</code></li>
+<li>Agent wants its own clean checkout</li>
+<li>Switch → stash or commit WIP first</li>
+</ul>
+</div>
+<div class="panel panel-agent">
+<div class="panel-kicker">Worktree</div>
+<p class="panel-lead">
+                  Second folder · same repo · different branch.<br/>
+                  One shared <code>.git</code> history.
+                </p>
+<div class="code-block" style="font-size: 12px; margin: 0">
+<span class="c-green">$ git worktree add ../repo-hotfix hotfix/urgent</span>
+<span class="c-green">$ cd ../repo-hotfix</span>
+<span class="c-gray"># fix → commit → push</span>
+<span class="c-green">$ git worktree remove ../repo-hotfix</span>
+</div>
+</div>
+</div>
+<div class="callout callout-tight">
+<strong style="color: var(--color-black)">For AI:</strong>
+              agent gets its own folder — you keep editing. Safer than
+              <code>git stash</code>.
+            </div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Worktree + AI agents
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Core · Worktrees · AI</span>
+<h2>One Repo, Two Folders: You + the Agent</h2>
+<p class="speaker-lead" style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 780px;
+                margin: 0 0 18px;
+              ">
+              Vibe coding works better when the agent doesn’t thrash the same
+              working tree you’re editing.
+            </p>
+<div class="panel-grid">
+<div class="panel panel-you">
+<div class="principle-title" style="margin-bottom: 8px">Your folder</div>
+<div class="principle-desc">
+                  Stay on <code>feature/login</code>. Keep unfinished UI open.
+                  Review the agent’s PR/diff when it’s done.
+                </div>
+</div>
+<div class="panel panel-agent">
+<div class="principle-title" style="margin-bottom: 8px">Agent folder</div>
+<div class="principle-desc">
+                  Fresh worktree on <code>agent/feature-x</code>. Agent commits
+                  there. You pull/merge only what you accept.
+                </div>
+</div>
+</div>
+<div class="code-block" style="margin-top: 18px; font-size: 12px">
+<span class="c-gray"># From your main checkout</span>
+<span class="c-green">$ git worktree add ../my-app-agent -b agent/feature-x</span>
+<span class="c-green">$ cd ../my-app-agent</span>
+<span class="c-gray"># Point Cursor / Claude Code at this folder</span>
+<span class="c-green">$ git status &amp;&amp; git diff</span>
+<span class="c-gray"># When finished</span>
+<span class="c-green">$ git worktree remove ../my-app-agent</span>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         RECAP — Collaboration
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top can-now-slide">
+<span class="eyebrow">Recap · Branches, PRs &amp; worktrees</span>
+<h2>What You Can Do Now</h2>
+<p class="can-now-lead">How teams ship: reviewable branches, calm conflicts, parallel folders.</p>
+<div class="can-now-body">
+<div class="can-now-grid">
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Ship via PR</div>
+<div class="can-now-desc">
+                <strong>Branch → push → pull request → review → merge</strong> —
+                not straight to <code>main</code>.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">branch</span>
+<span class="can-now-tag">PR</span>
+<span class="can-now-tag">review</span>
+<span class="can-now-tag">merge</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Merge conflicts</div>
+<div class="can-now-desc">
+                Choose or combine the lines, then commit — the file isn’t broken;
+                it’s waiting.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+<span class="can-now-tag">add</span>
+<span class="can-now-tag">commit</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Worktrees</div>
+<div class="can-now-desc">
+                Add one for a hotfix or AI agent without ditching your current
+                WIP.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">worktree add</span>
+<span class="can-now-tag">remove</span>
+</div>
+</div>
+</div>
+<div class="can-now-foot">
+<span class="chip">Checkpoint 3 of 4</span>
+<span class="chip primary">Next: Lab · CI · Git + AI</span>
+</div>
+</div>
+<div class="can-now-track" aria-label="Workshop checkpoints">
+<div class="can-now-track-step is-done"><span class="n">1</span><span class="l">Mental model</span></div>
+<div class="can-now-track-step is-done"><span class="n">2</span><span class="l">GitHub</span></div>
+<div class="can-now-track-step is-current"><span class="n">3</span><span class="l">Collab · worktrees</span></div>
+<div class="can-now-track-step"><span class="n">4</span><span class="l">Lab · CI · AI</span></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 16 — CI/CD (bonus)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top">
+<span class="eyebrow">Bonus · CI/CD</span>
+<h2>What Happens After <code>git push</code></h2>
+<div class="flow-row" style="
+                margin-top: var(--space-sm);
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+              ">
+<div class="flow-node active">
+<div class="flow-node-icon">⬆️</div>
+<div class="flow-node-label">git push</div>
+<div class="flow-node-sub">code on GitHub</div>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<div class="flow-node-icon">🔁</div>
+<div class="flow-node-label">GitHub Actions</div>
+<div class="flow-node-sub">workflow starts</div>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<div class="flow-node-icon">🧪</div>
+<div class="flow-node-label">Tests run</div>
+<div class="flow-node-sub">all green?</div>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<div class="flow-node-icon">📦</div>
+<div class="flow-node-label">Build</div>
+<div class="flow-node-sub">the app is built</div>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<div class="flow-node-icon">🚀</div>
+<div class="flow-node-label">Deploy</div>
+<div class="flow-node-sub">live on Vercel</div>
+</div>
+</div>
+<div class="two-col" style="gap: 28px; margin-top: 20px">
+<div class="col-50">
+<div class="showcase-item">
+<span class="showcase-icon">🔄</span>
+<div class="showcase-title">Continuous Integration (CI)</div>
+<div class="showcase-desc">
+                    On every push: automated tests, linting, security checks, 
+                    bugs surface immediately, not at deploy time
+                  </div>
+</div>
+</div>
+<div class="col-50">
+<div class="showcase-item">
+<span class="showcase-icon">🚀</span>
+<div class="showcase-title">Continuous Deployment (CD)</div>
+<div class="showcase-desc">
+                    If the build succeeds, the app goes live automatically, no
+                    more manual deployments
+                  </div>
+</div>
+</div>
+</div>
+<div style="
+                margin-top: 14px;
+                padding: 12px 18px;
+                background: rgba(245, 40, 73, 0.06);
+                border: 1px solid rgba(245, 40, 73, 0.2);
+                border-radius: var(--radius-md);
+                font-size: 13px;
+                color: var(--color-gray-text);
+              ">
+              🔒 <strong>Security:</strong> GitHub secret scanning (and push
+              protection) watches for accidentally committed API keys, one more
+              reason to keep <code>.env</code> in your
+              <code>.gitignore</code>.
+            </div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         BREAK 2 — before Git + AI
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#151616">
+<div class="slide-inner">
+<div style="max-width: 720px">
+<span class="eyebrow" style="color: var(--color-primary)">~7 minutes</span>
+<h1 style="
+                  color: #fff;
+                  font-size: 64px;
+                  margin: 12px 0 0;
+                  line-height: 1.05;
+                  letter-spacing: -0.03em;
+                ">
+                Break.
+              </h1>
+<div class="divider"></div>
+<p style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 18px;
+                  line-height: 1.5;
+                  max-width: 480px;
+                  margin: 0;
+                ">
+                Short pause, then Git + AI.
+              </p>
+<div class="chips-row" style="margin-top: 28px">
+<span class="chip" style="
+                    background: rgba(255, 255, 255, 0.08);
+                    border-color: rgba(255, 255, 255, 0.15);
+                    color: #fff;
+                  ">Break 2 of 2</span>
+<span class="chip" style="
+                    background: rgba(94, 149, 255, 0.15);
+                    border-color: rgba(94, 149, 255, 0.3);
+                    color: var(--color-primary);
+                  ">Next: Git + AI</span>
+</div>
+</div>
+</div>
+</section>

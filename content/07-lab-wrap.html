@@ -1,0 +1,329 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Block 07
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">Recovery · rebase in anger · worktrees</p>
+<h1 class="section-break-title">
+              Messy-Repo <span class="u">Lab</span>
+            </h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         LAB OVERVIEW — Final block checklist
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Lab · ~15 min · pairs/groups</span>
+<h2>Lab: Recover a Messy Repo</h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-gray-text);
+                max-width: 720px;
+                margin: 0 0 22px;
+              ">
+              No empty-repo ceremony. Clone the prepared messy repo, rebase
+              through the conflict. Details in <code>LAB.md</code> in that repo.
+            </p>
+<div class="two-col" style="gap: 36px; align-items: flex-start; margin-top: 0">
+<div class="col-60">
+<div class="step-list" style="margin-top: 0; gap: 12px">
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">01</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Clone the prepared messy repo
+                      </div>
+<div class="step-sub">
+<code>git clone -b feature/welcome https://github.com/drublic/dl-school-git-messy.git</code>
+                        · explore <code>git log --graph --all</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="padding: 14px 18px">
+<span class="step-num">02</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Rebase <code>feature/welcome</code> onto <code>main</code>
+</div>
+<div class="step-sub">
+                        Expect a conflict in <code>src/welcome.js</code> · resolve ·
+                        <code>--continue</code>
+</div>
+</div>
+</div>
+<div class="step-item" style="
+                      padding: 14px 18px;
+                      border-color: var(--color-primary);
+                      background: rgba(94, 149, 255, 0.04);
+                    ">
+<span class="step-num">03</span>
+<div>
+<div class="step-text" style="font-size: 16px">
+                        Stretch if time: PR or worktree hotfix
+                      </div>
+<div class="step-sub">
+                        Push + open a PR, or
+                        <code>git worktree add</code> for
+                        <code>hotfix/typo</code>
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-40">
+<div style="
+                    background: var(--color-gray-light);
+                    border: 1px solid var(--color-border);
+                    border-radius: var(--radius-md);
+                    padding: 22px 20px;
+                  ">
+<div style="
+                      font-size: 11px;
+                      font-weight: 700;
+                      text-transform: uppercase;
+                      letter-spacing: 0.12em;
+                      color: var(--color-primary);
+                      margin-bottom: 12px;
+                    ">
+                    Done when
+                  </div>
+<div style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 12px;
+                      font-size: 14px;
+                      color: var(--color-black);
+                      line-height: 1.4;
+                    ">
+<div>✓ Feature rebases cleanly onto main</div>
+<div>✓ No conflict markers left behind</div>
+<div>✓ You can say when <em>not</em> to rebase</div>
+<div>✓ (Stretch) PR or worktree hotfix</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+         RECAP — Lab · CI · AI
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top can-now-slide">
+<span class="eyebrow">Recap · Lab, CI &amp; Git + AI</span>
+<h2>What You Can Do Now</h2>
+<p class="can-now-lead">Recovery, green checks, and AI changes you still own.</p>
+<div class="can-now-body">
+<div class="can-now-grid">
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Messy-repo recovery</div>
+<div class="can-now-desc">
+                Read <code>status</code>, restore what you need, leave a clean
+                tree.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">status</span>
+<span class="can-now-tag">restore</span>
+<span class="can-now-tag">clean tree</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">CI in the loop</div>
+<div class="can-now-desc">
+                Treat checks after push as part of shipping — wait for green
+                before you merge.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">Actions</span>
+<span class="can-now-tag">green checks</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">AI stays reviewable</div>
+<div class="can-now-desc">
+                <strong>Branch first</strong>, then
+                <code>git diff</code> / <code>git add -p</code> — you own the
+                PR.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">diff</span>
+<span class="can-now-tag">add -p</span>
+<span class="can-now-tag">own the PR</span>
+</div>
+</div>
+</div>
+<div class="can-now-foot">
+<span class="chip">Checkpoint 4 of 4</span>
+<span class="chip primary">Next: Homework &amp; wrap</span>
+</div>
+</div>
+<div class="can-now-track" aria-label="Workshop checkpoints">
+<div class="can-now-track-step is-done"><span class="n">1</span><span class="l">Mental model</span></div>
+<div class="can-now-track-step is-done"><span class="n">2</span><span class="l">GitHub</span></div>
+<div class="can-now-track-step is-done"><span class="n">3</span><span class="l">Collab · worktrees</span></div>
+<div class="can-now-track-step is-current"><span class="n">4</span><span class="l">Lab · CI · AI</span></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 19 — Homework
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">This week</span>
+<h2>Homework: Practice the Hard Parts</h2>
+<div class="two-col" style="
+                gap: 36px;
+                align-items: flex-start;
+                margin-top: var(--space-sm);
+              ">
+<div class="col-60">
+<div class="step-list">
+<div class="step-item">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">Re-run the messy-repo lab once solo</div>
+<div class="step-sub">
+                        Fresh clone of
+                        <code>dl-school-git-messy</code> · rebase through the
+                        conflict without notes if you can
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">One real feature branch + PR on any project</div>
+<div class="step-sub">
+                        Prefer a small change from Cursor / Claude Code, 
+                        review the diff, commit small, open the PR
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">Try a worktree once this week</div>
+<div class="step-sub">
+                        Mid-feature? Spin a hotfix folder with
+                        <code>git worktree add</code> instead of stashing
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-40">
+<div style="
+                    background: var(--color-gray-light);
+                    border: 1px solid var(--color-border);
+                    border-radius: var(--radius-md);
+                    padding: 24px 22px;
+                  ">
+<div style="
+                      font-size: 11px;
+                      font-weight: 700;
+                      text-transform: uppercase;
+                      letter-spacing: 0.12em;
+                      color: var(--color-gray-text);
+                      margin-bottom: 12px;
+                    ">
+                    Stretch
+                  </div>
+<div style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                      font-size: 13px;
+                      color: var(--color-black);
+                      line-height: 1.4;
+                    ">
+<div>✓ Protect <code>main</code> on a personal repo</div>
+<div>✓ Read Anthropic Scion + OpenAI Pando articles</div>
+<div>✓ Optional: minimal GitHub Actions workflow</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Closing / Q&A
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#151616">
+<div class="slide-inner">
+<div class="two-col" style="align-items: center; gap: 60px">
+<div class="col-60">
+<span class="eyebrow" style="color: var(--color-primary)">Wrap-up</span>
+<h1 style="
+                    color: #fff;
+                    font-size: 44px;
+                    margin-top: 8px;
+                    line-height: 1.15;
+                  ">
+                  You Leave Ready to<br/>Commit, Collaborate &amp; Recover.
+                </h1>
+<div class="divider"></div>
+<p style="
+                    color: rgba(255, 255, 255, 0.55);
+                    font-size: 15px;
+                    max-width: 480px;
+                    line-height: 1.5;
+                  ">
+                  Daily loop · PRs · conflicts · worktrees for AI · changes you
+                  can still review · a messy repo you cleaned up.
+                </p>
+<div class="chips-row" style="margin-top: 22px">
+<span class="chip" style="
+                      background: rgba(255, 255, 255, 0.08);
+                      border-color: rgba(255, 255, 255, 0.15);
+                      color: #fff;
+                    ">Questions?</span>
+<span class="chip" style="
+                      background: rgba(94, 149, 255, 0.15);
+                      border-color: rgba(94, 149, 255, 0.3);
+                      color: var(--color-primary);
+                    ">Homework: hard parts</span>
+</div>
+</div>
+<div class="col-40" style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 14px;
+                ">
+<a href="https://drublic.github.io/dl-school-git/" rel="noopener" target="_blank" style="
+                    display: block;
+                    background: #fff;
+                    padding: 14px;
+                    border-radius: 16px;
+                    line-height: 0;
+                    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+                  ">
+<img alt="QR code to slides" src="images/slides-qr.png" style="
+                      width: 200px;
+                      height: 200px;
+                      display: block;
+                    "/>
+</a>
+<div style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.55);
+                    text-align: center;
+                    line-height: 1.4;
+                    max-width: 220px;
+                  ">
+                    Scan for the slides<br/>
+<a class="link-blue" href="https://drublic.github.io/dl-school-git/" rel="noopener" target="_blank" style="font-size: 11px">drublic.github.io/dl-school-git</a>
+</div>
+</div>
+</div>
+</div>
+</section>

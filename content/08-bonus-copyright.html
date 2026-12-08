@@ -1,0 +1,273 @@
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 21 — Bonus divider: when the key is already in there
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">
+              Bonus · Damage control for API keys in the repo
+            </p>
+<h1 class="section-break-title">
+              When the <span class="u">Key Is Already In There</span>
+</h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 22 — Triage playbook
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Bonus · Triage playbook</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">
+              Step by Step: From Panic to Safety
+            </h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 720px;
+                margin: 0 0 16px;
+              ">
+              A leaked API key is fixable if you do the steps in the right
+              order.
+              <strong style="color: var(--color-black)">Rotate first.</strong>
+              History cleanup comes after.
+            </p>
+<div class="panic-grid">
+<div class="panic-card">
+<span class="step-num">01</span>
+<div>
+<div class="panic-card-title">Breathe. What does it unlock?</div>
+<p class="panic-card-desc">
+                    DB access, paid API, mail? Account and org set the urgency.
+                  </p>
+</div>
+</div>
+<div class="panic-card">
+<span class="step-num">02</span>
+<div>
+<div class="panic-card-title">Where is the key visible?</div>
+<p class="panic-card-desc">
+<strong>Public</strong> → bots in seconds ·
+                    <strong>Private</strong> → lower risk ·
+                    <strong>Local only</strong> → breathe
+                  </p>
+</div>
+</div>
+<div class="panic-card is-key">
+<span class="step-num">03</span>
+<div>
+<div class="panic-card-title">Invalidate / rotate the key</div>
+<p class="panic-card-desc">
+                    Revoke at the provider first. Don’t clean history while the
+                    old key still works.
+                  </p>
+</div>
+</div>
+<div class="panic-card">
+<span class="step-num">04</span>
+<div>
+<div class="panic-card-title">Clean history (optional)</div>
+<p class="panic-card-desc">
+<code>git filter-repo</code> or GitHub support: cosmetics
+                    only, after step 03.
+                  </p>
+</div>
+</div>
+</div>
+<div class="panic-rules">
+<div>
+<div class="panic-rules-label">Speed</div>
+                Public + real key: react in &lt; 5 min.
+              </div>
+<div>
+<div class="panic-rules-label">Order</div>
+                Rotate first, tidy history after.
+              </div>
+<div>
+<div class="panic-rules-label">Alerts</div>
+                Take GitHub secret-scanning mail seriously.
+              </div>
+<div>
+<div class="panic-rules-label">Honesty</div>
+                Never quietly edit it out. Provider logs show every use.
+              </div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 23 — Code: rotation & history cleanup
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Bonus · Optional deep dive · skip unless needed live</span>
+<h2>Concretely: What You Type in the Terminal</h2>
+<div class="two-col" style="
+                gap: 24px;
+                align-items: flex-start;
+                margin-top: 4px;
+                flex: 1;
+                min-height: 0;
+              ">
+<div class="col-50" style="min-width: 0">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    color: var(--color-gray-text);
+                    margin-bottom: 8px;
+                  ">
+                  1. Check the status, where does the key show up?
+                </div>
+<div class="code-block" style="font-size: 11.5px; padding: 12px 14px">
+<span class="c-gray"># Search the commit history for the key</span>
+<span class="c-green">$ git log -p -S "sk-ant-" --all</span>
+<span class="c-gray"># Check the repo visibility</span>
+<span class="c-green">$ gh repo view --json visibility</span>
+<span class="c-gray"># Has it been pushed already?</span>
+<span class="c-green">$ git log origin/main..HEAD</span>
+<span class="c-gray"># Empty output = not pushed yet 🎉</span>
+</div>
+<div style="
+                    margin-top: 10px;
+                    padding: 10px 12px;
+                    background: var(--color-gray-light);
+                    border: 1px solid var(--color-border);
+                    border-radius: var(--radius-md);
+                    font-size: 11px;
+                    color: var(--color-black);
+                    line-height: 1.55;
+                  ">
+<div style="
+                      font-weight: 700;
+                      text-transform: uppercase;
+                      letter-spacing: 0.1em;
+                      color: var(--color-gray-text);
+                      font-size: 10px;
+                      margin-bottom: 6px;
+                    ">
+                    Common key prefixes
+                  </div>
+<div style='
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 2px 12px;
+                      font-family: "JetBrains Mono", monospace;
+                      font-size: 10.5px;
+                    '>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">sk-ant-</span>
+                      Anthropic
+                    </div>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">sk-</span>
+                      OpenAI
+                    </div>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">sk_live_</span>
+                      Stripe
+                    </div>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">ghp_</span>
+                      GitHub
+                    </div>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">AKIA</span>
+                      AWS
+                    </div>
+<div>
+<span style="color: var(--color-primary); font-weight: 600">AIza</span>
+                      Google
+                    </div>
+</div>
+</div>
+<div style="
+                    margin-top: 10px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    color: var(--color-gray-text);
+                    margin-bottom: 6px;
+                  ">
+                  2. Assume the worst, rotate the key
+                </div>
+<div style="
+                    padding: 10px 12px;
+                    background: var(--color-gray-light);
+                    border-left: 3px solid var(--color-accent-yellow);
+                    border-radius: 4px;
+                    font-size: 12px;
+                    color: var(--color-black);
+                    line-height: 1.45;
+                  ">
+                  Provider dashboard → revoke → generate new key → put it in
+                  local <code>.env</code> (gitignored).
+                </div>
+</div>
+<div class="col-50" style="min-width: 0">
+<div style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    color: var(--color-gray-text);
+                    margin-bottom: 8px;
+                  ">
+                  3. Clean the history (after rotating)
+                </div>
+<div class="code-block" style="font-size: 11.5px; padding: 12px 14px">
+<span class="c-gray"># Install git-filter-repo (macOS: brew · else: pip)</span>
+<span class="c-green">$ brew install git-filter-repo</span>
+<span class="c-gray"># Remove the file from history</span>
+<span class="c-green">$ git filter-repo --path .env --invert-paths</span>
+<span class="c-gray"># Or replace a string via a replacements file</span>
+<span class="c-green">$ echo "sk-ant-xxx==&gt;REMOVED" &gt; replacements.txt</span>
+<span class="c-green">$ git filter-repo --replace-text replacements.txt</span>
+<span class="c-gray"># Force push (rewrites the repo)</span>
+<span class="c-green">$ git push origin main --force</span>
+</div>
+<div style="
+                    margin-top: 10px;
+                    padding: 10px 12px;
+                    background: rgba(245, 40, 73, 0.06);
+                    border: 1px solid rgba(245, 40, 73, 0.2);
+                    border-radius: var(--radius-md);
+                    font-size: 12px;
+                    color: var(--color-gray-text);
+                    line-height: 1.45;
+                  ">
+                  ⚠️  <strong>Force push</strong> rewrites history, 
+                  everyone else must re-clone. Agree with the team first.
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Copyright
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top copyright-slide">
+<h2 class="copyright-title">Copyright</h2>
+<div class="copyright-body">
+<p>
+                This work is protected by copyright and is intended for personal
+                use within Digitale Leute School training only.
+              </p>
+<p>
+                All rights reserved by the authors (including reproduction,
+                distribution, translation, and reprint). The work or parts of it
+                may not be reproduced, processed, copied, or distributed without
+                written permission from Digitale Leute School, including via
+                electronic systems.
+              </p>
+<p class="copyright-footer">
+                © Digitale Leute School &amp; trainers<br/>
+                DL Education GmbH<br/>
+                Ubierring 43<br/>
+                50678 Köln
+              </p>
+</div>
+</div>
+</section>

@@ -15,14 +15,26 @@
     ".step-sub",
     ".principle-title",
     ".principle-desc",
+    ".tip-card-title",
+    ".tip-card-desc",
     ".upside-card-title",
     ".upside-card-desc",
     ".agenda-title",
     ".agenda-pillar-title",
     ".agenda-pillar-sub",
+    ".agenda-act-title",
+    ".agenda-act-sub",
+    ".agenda-act-blocks",
+    ".agenda-act-time",
+    ".agenda-break span",
     ".agenda-timing td",
     ".goals-title",
     ".goals-item",
+    ".can-now-lead",
+    ".can-now-title",
+    ".can-now-desc",
+    ".can-now-tag",
+    ".can-now-track-step .l",
     ".analogy-label",
     ".analogy-title",
     ".analogy-desc",
@@ -56,6 +68,10 @@
     ".chip",
     ".title-lead",
     ".slide-inner p",
+    ".panel-kicker",
+    ".panel-lead",
+    ".panel-pain-list li",
+    ".callout",
     ".quote-source",
     "title",
   ].join(",");
@@ -66,8 +82,8 @@
   };
 
   var FOOTER = {
-    en: "DL School · Vibe Coding · Module 2 · Session 3",
-    de: "DL School · Vibe Coding · Module 2 · Session 3",
+    en: "DL School · Vibe Coding · Batch 11/2026",
+    de: "DL School · Vibe-Coding · Batch 11/2026",
   };
 
   var originals = new WeakMap();
@@ -166,6 +182,7 @@
     if (el.classList && el.classList.contains("c-green")) return false;
     if (el.classList && (el.classList.contains("c-gray") || el.classList.contains("c-yellow") || el.classList.contains("c-red") || el.classList.contains("c-white")))
       return false;
+    if (el.classList && el.classList.contains("conflict-code")) return false;
     var text = (el.textContent || "").replace(/\s+/g, " ").trim();
     if (text.length < 3) return false;
     var kids = el.children;
@@ -180,7 +197,7 @@
     while (p) {
       if (p.matches && p.matches(SELECTORS)) return true;
       if (p.classList && p.classList.contains("slide-inner")) break;
-      if (p.id === "nav-overlay" || p.id === "lang-switch") break;
+      if (p.id === "nav-overlay" || p.id === "lang-switch" || p.id === "deck-chrome-meta") break;
       p = p.parentElement;
     }
     return false;
@@ -230,10 +247,8 @@
 
   function updateFooter(lang) {
     var text = FOOTER[lang] || FOOTER.en;
-    document.documentElement.style.setProperty(
-      "--dl-slide-footer",
-      '"' + text + '"',
-    );
+    var el = document.getElementById("deck-footer");
+    if (el) el.textContent = text;
   }
 
   function updateSwitchUI(lang) {

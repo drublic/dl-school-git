@@ -1,0 +1,599 @@
+<!-- ══════════════════════════════════════════════════════
+         SECTION BREAK — Block 05
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner section-break">
+<p class="section-break-kicker">From local to the cloud</p>
+<h1 class="section-break-title">
+              GitHub: The <span class="u">Remote Repo</span>
+</h1>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 11b — What is GitHub?
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Block 05 · GitHub: the remote repository</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">
+              GitHub = a Social Network for Code
+            </h2>
+<p style="
+                font-size: 15px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 920px;
+                margin: 0 0 14px;
+              ">
+<strong style="color: var(--color-black)">Git</strong> is the
+              version-control tool on your machine.
+              <strong style="color: var(--color-black)">GitHub</strong> is the
+              website that hosts Git repositories in the cloud and adds a
+              collaboration layer on top: profiles, stars, Issues, pull
+              requests, and Actions. Same idea as LinkedIn or Instagram, but the
+              feed is code.
+            </p>
+<div class="two-col" style="gap: 28px; align-items: flex-start; margin-top: 0">
+<div class="col-50">
+<img alt="GitHub repository page for facebook/react" src="images/github-repo.png" style="
+                    width: 100%;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-strong);
+                    border: 1px solid var(--color-border);
+                  "/>
+<div style="
+                    margin-top: 8px;
+                    font-size: 12px;
+                    color: var(--color-gray-muted);
+                    text-align: center;
+                  ">
+                  Real repo page: <code>github.com/facebook/react</code>: Code
+                  · Issues · PRs · stars &amp; forks
+                </div>
+</div>
+<div class="col-50">
+<div class="principle-list" style="margin-top: 0; gap: 10px">
+<div class="principle-item" style="padding: 14px 18px; gap: 14px">
+<span style="font-size: 22px">☁️</span>
+<div>
+<div class="principle-title" style="font-size: 16px">
+                        Remote home for your Git repo
+                      </div>
+<div class="principle-desc" style="font-size: 13px">
+                        Push/pull over HTTPS or SSH. Backup, clone on any
+                        machine, never again “it’s only on my laptop.”
+                      </div>
+</div>
+</div>
+<div class="principle-item" style="padding: 14px 18px; gap: 14px">
+<span style="font-size: 22px">🤝</span>
+<div>
+<div class="principle-title" style="font-size: 16px">
+                        Collaboration, not just storage
+                      </div>
+<div class="principle-desc" style="font-size: 13px">
+                        Issues track work; pull requests propose &amp; review
+                        changes; Actions run CI. This is how teams ship.
+                      </div>
+</div>
+</div>
+<div class="principle-item" style="padding: 14px 18px; gap: 14px">
+<span style="font-size: 22px">⭐</span>
+<div>
+<div class="principle-title" style="font-size: 16px">
+                        Social proof &amp; discovery
+                      </div>
+<div class="principle-desc" style="font-size: 13px">
+                        Stars, forks, watchers, and topics make projects
+                        findable, open source lives here first.
+                      </div>
+</div>
+</div>
+<div class="principle-item" style="padding: 14px 18px; gap: 14px">
+<span style="font-size: 22px">🪪</span>
+<div>
+<div class="principle-title" style="font-size: 16px">
+                        Your developer identity
+                      </div>
+<div class="principle-desc" style="font-size: 13px">
+                        Public repos + profile = portfolio. Recruiters and
+                        collaborators look here before your CV.
+                      </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE — Issues as collaboration inbox
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top">
+<span class="eyebrow">Block 05 · GitHub</span>
+<h2>Issues: Track Work, Not Just Code</h2>
+<div class="two-col" style="
+                gap: 36px;
+                align-items: flex-start;
+                margin-top: var(--space-sm);
+              ">
+<div class="col-50">
+<div class="step-list">
+<div class="step-item">
+<span class="step-num">01</span>
+<div>
+<div class="step-text">
+                        Capture bugs &amp; ideas outside chat
+                      </div>
+<div class="step-sub">
+                        One Issue = one discrete piece of work with owner +
+                        status
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">02</span>
+<div>
+<div class="step-text">Link PRs to Issues</div>
+<div class="step-sub">
+                        In the PR body: <code>Fixes #12</code>, merges can
+                        auto-close the Issue
+                      </div>
+</div>
+</div>
+<div class="step-item">
+<span class="step-num">03</span>
+<div>
+<div class="step-text">
+                        Advanced: templates &amp; projects
+                      </div>
+<div class="step-sub">
+                        Issue templates, labels, milestones, GitHub Projects
+                        boards
+                      </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-50">
+<div style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--color-gray-text);
+                    margin-bottom: 8px;
+                  ">
+                  From the CLI (
+                  <a class="link-blue" href="https://cli.github.com/" rel="noopener" target="_blank">GitHub CLI</a>)
+                </div>
+<div class="code-block" style="font-size: 12px">
+<span class="c-green">$ gh issue create -t "Login fails on Safari" \ -b "Repro
+                    steps…" -l bug</span>
+<span class="c-green">$ gh issue list</span>
+<span class="c-green">$ gh pr create --fill</span>
+</div>
+<div style="
+                    margin-top: 14px;
+                    padding: 12px 16px;
+                    background: rgba(94, 149, 255, 0.08);
+                    border-left: 3px solid #5e95ff;
+                    border-radius: 4px;
+                    font-size: 13px;
+                    color: #1a1a1a;
+                  ">
+<strong>Pro move:</strong> open an Issue
+                  <em>before</em> asking the AI to build, the Issue becomes the
+                  acceptance criteria for the PR.
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 12 — Remote: clone, push, pull
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Block 05 · GitHub: the remote repository</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">
+              Keeping Local ↔ GitHub in Sync
+            </h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 640px;
+                margin: 0 0 18px;
+              ">
+              Your machine and GitHub each hold a full copy of the history.
+              Three commands move commits between them.
+            </p>
+<div style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                margin: 0 0 20px;
+              ">
+<div class="flow-node active" style="min-width: 140px; padding: 14px 20px">
+<div class="flow-node-icon" style="font-size: 20px; margin-bottom: 2px">
+                  💻
+                </div>
+<div class="flow-node-label" style="font-size: 15px">
+                  Local repo
+                </div>
+<div class="flow-node-sub" style="font-size: 12px; margin-top: 2px">
+                  your machine
+                </div>
+</div>
+<div style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 6px;
+                  flex-shrink: 0;
+                ">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style='
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--color-primary);
+                      font-family: "JetBrains Mono", monospace;
+                    '>git push</span>
+<span class="flow-arrow" style="font-size: 18px; color: var(--color-primary)">→</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span class="flow-arrow" style="font-size: 18px; color: var(--color-accent-blue)">←</span>
+<span style='
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--color-accent-blue);
+                      font-family: "JetBrains Mono", monospace;
+                    '>git pull</span>
+</div>
+</div>
+<div class="flow-node" style="min-width: 140px; padding: 14px 20px">
+<div class="flow-node-icon" style="font-size: 20px; margin-bottom: 2px">
+                  ☁️
+                </div>
+<div class="flow-node-label" style="font-size: 15px">
+                  GitHub
+                </div>
+<div class="flow-node-sub" style="font-size: 12px; margin-top: 2px">
+                  remote
+                </div>
+</div>
+</div>
+<div style="
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 16px;
+                align-items: stretch;
+              ">
+<div class="code-block" style="
+                  margin: 0;
+                  font-size: 12.5px;
+                  line-height: 1.7;
+                  padding: 16px 18px;
+                ">
+<span class="c-gray"># Connect once</span>
+<span class="c-green">$ git remote add origin &lt;url&gt;</span>
+<span class="c-green">$ git push -u origin main</span>
+<span class="c-gray"># Everyday sync</span>
+<span class="c-green">$ git push</span>
+<span class="c-gray"># upload commits</span>
+<span class="c-green">$ git pull</span>
+<span class="c-gray"># download commits</span>
+</div>
+<div class="principle-item" style="
+                  padding: 16px 18px;
+                  gap: 14px;
+                  margin: 0;
+                  height: 100%;
+                  box-sizing: border-box;
+                  align-items: flex-start;
+                ">
+<span style="font-size: 22px">⬇️</span>
+<div style="min-width: 0">
+<div class="principle-title" style="font-size: 16px">
+                    First time? <code>git clone</code>
+</div>
+<div class="principle-desc" style="font-size: 13px; margin-top: 4px">
+                    Downloads the whole repo onto a new machine, then use push
+                    &amp; pull as usual.
+                  </div>
+<div class="code-block" style="
+                      margin: 10px 0 0;
+                      font-size: 12.5px;
+                      padding: 10px 14px;
+                      line-height: 1.5;
+                    ">
+<span class="c-green">$ git clone &lt;url&gt;</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         PRACTICE — git-warmup from handout
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top practice-slide">
+<div class="practice-layout">
+<div class="practice-copy">
+<h2 class="practice-title">Practice.</h2>
+<div class="practice-meta">
+<div class="practice-meta-block">
+<span class="label">Live · 8 minutes:</span> Use your handout repo
+                    <code>git-warmup</code>
+<span class="detail">No new repo, continue the pre-work loop</span>
+</div>
+<div class="practice-meta-block">
+<span class="label">Tools:</span> Terminal · github.com · your
+                    <code>git-warmup</code> clone
+                  </div>
+</div>
+</div>
+<aside class="practice-card">
+<div class="practice-check-list">
+<div class="practice-check-item">
+<span class="check"></span><span><code>cd</code> into your handout clone
+                      <code>git-warmup</code> (create it from
+                      <code>handout.md</code> if you skipped pre-work)</span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git status</code> · <code>git remote -v</code> ·
+                      <code>git log --oneline</code>, confirm origin + last
+                      commit</span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git pull</code> so local matches GitHub</span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span>Append a line to <code>NOTES.md</code> →
+                      <code>git add</code> →
+                      <code>git commit -m "docs: session note"</code></span>
+</div>
+<div class="practice-check-item">
+<span class="check"></span><span><code>git push</code> · refresh the repo on github.com ·
+                      new commit visible</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 13 — .gitignore & security (bonus)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Bonus · GitHub: secrets stay local</span>
+<h2 style="font-size: 28px; margin-bottom: 8px">
+              .gitignore: What Must Never Enter the Repo
+            </h2>
+<p style="
+                font-size: 14px;
+                line-height: 1.45;
+                color: var(--color-gray-text);
+                max-width: 720px;
+                margin: 0 0 16px;
+              ">
+              A plain text file at the repo root. Patterns listed here are
+              ignored by Git, they stay on your machine and never get
+              committed.
+            </p>
+<div class="two-col" style="gap: 28px; align-items: stretch; margin-top: 0">
+<div class="col-50" style="min-width: 0">
+<div class="code-block" style="margin: 0; font-size: 13px; padding: 16px 18px">
+<span class="c-gray"># .gitignore</span>
+<span class="c-gray"># Secrets: NEVER commit these</span>
+<span class="c-red">.env</span>
+<span class="c-red">.env.local</span>
+<span class="c-red">.env.production</span>
+<span class="c-gray"># Dependencies</span>
+<span class="c-white">node_modules/</span>
+<span class="c-gray"># Build output</span>
+<span class="c-white">.next/</span>
+<span class="c-white">dist/</span>
+<span class="c-gray"># OS junk</span>
+<span class="c-white">.DS_Store</span>
+</div>
+</div>
+<div class="col-50" style="min-width: 0">
+<div class="tip-stack">
+<div class="tip-card is-danger">
+<span class="tip-card-icon" aria-hidden="true">🔐</span>
+<div class="tip-card-body">
+<div class="tip-card-title">The .env file = your vault</div>
+<p class="tip-card-desc">
+                        API keys, passwords, tokens — never in a repo. Pushed
+                        once means compromised forever.
+                      </p>
+</div>
+</div>
+<div class="tip-card">
+<span class="tip-card-icon" aria-hidden="true">📋</span>
+<div class="tip-card-body">
+<div class="tip-card-title">Ship <code>.env.example</code> instead</div>
+<p class="tip-card-desc">
+                        Same variable names, no real values — the team knows
+                        what to fill in locally.
+                      </p>
+</div>
+</div>
+<div class="tip-card">
+<span class="tip-card-icon" aria-hidden="true">🧹</span>
+<div class="tip-card-body">
+<div class="tip-card-title">Already tracked? Ignore won’t untrack it</div>
+<p class="tip-card-desc">
+                        If <code>.env</code> was committed before the ignore
+                        rule, run <code>git rm --cached .env</code> then commit.
+                      </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         SLIDE 13b — Set up an SSH key (bonus)
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff" data-slide-tag="bonus">
+<div class="slide-inner top slide-compact">
+<span class="eyebrow">Bonus · GitHub: auth without passwords</span>
+<h2>SSH Key: Set It Up Once, Never Type a Password Again</h2>
+<div class="cmd-grid is-compact">
+<div class="cmd-grid-card">
+<div class="cmd-grid-top">
+<span class="step-num">01</span>
+<div class="cmd-explain-cmd">
+                    ssh-keygen -t ed25519 -C "you@email.com"
+                  </div>
+</div>
+<div class="cmd-explain-desc">
+<strong>Generate a key</strong>, press Enter to confirm the
+                  path. Passphrase is optional but recommended.
+                </div>
+</div>
+<div class="cmd-grid-card">
+<div class="cmd-grid-top">
+<span class="step-num">02</span>
+<div class="cmd-explain-cmd">
+                    pbcopy &lt; ~/.ssh/id_ed25519.pub
+                  </div>
+</div>
+<div class="cmd-explain-desc">
+<strong>Copy the public key</strong>: Mac shortcut. Or
+                  <code>cat ~/.ssh/id_ed25519.pub</code> and copy manually.
+                </div>
+</div>
+<div class="cmd-grid-card">
+<div class="cmd-grid-top">
+<span class="step-num">03</span>
+<div class="cmd-explain-cmd">
+                    Settings → SSH and GPG keys → New
+                  </div>
+</div>
+<div class="cmd-explain-desc">
+<strong>Add it on GitHub</strong>, paste the key, give it a
+                  label (e.g. “MacBook”), then Add SSH key.
+                </div>
+</div>
+<div class="cmd-grid-card">
+<div class="cmd-grid-top">
+<span class="step-num">04</span>
+<div class="cmd-explain-cmd">ssh -T git@github.com</div>
+</div>
+<div class="cmd-explain-desc">
+<strong>Test the connection</strong>, success looks like:
+                  <em>Hi your-name! You've successfully authenticated.</em>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         RECAP — GitHub remotes
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#ffffff">
+<div class="slide-inner top can-now-slide">
+<span class="eyebrow">Recap · GitHub: the remote repository</span>
+<h2>What You Can Do Now</h2>
+<p class="can-now-lead">Local Git meets the remote — sync, ignore secrets, authenticate once.</p>
+<div class="can-now-body">
+<div class="can-now-grid">
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Git vs GitHub</div>
+<div class="can-now-desc">
+                Separate <strong>local history</strong> from
+                <strong>remote + team</strong>, then sync with
+                <code>clone</code> / <code>push</code> / <code>pull</code>.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">clone</span>
+<span class="can-now-tag">push</span>
+<span class="can-now-tag">pull</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">Secrets stay out</div>
+<div class="can-now-desc">
+                Keep them out with <code>.gitignore</code> — never commit
+                <code>.env</code>.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">.gitignore</span>
+<span class="can-now-tag">.env</span>
+</div>
+</div>
+<div class="can-now-card">
+<span class="can-now-mark" aria-hidden="true"></span>
+<div class="can-now-title">SSH once</div>
+<div class="can-now-desc">
+                Set it up so everyday pushes skip the password prompt.
+              </div>
+<div class="can-now-tags">
+<span class="can-now-tag">ssh-keygen</span>
+<span class="can-now-tag">gh ssh-key</span>
+</div>
+</div>
+</div>
+<div class="can-now-foot">
+<span class="chip">Checkpoint 2 of 4</span>
+<span class="chip primary">Next: Branches · PRs · conflicts</span>
+</div>
+</div>
+<div class="can-now-track" aria-label="Workshop checkpoints">
+<div class="can-now-track-step is-done"><span class="n">1</span><span class="l">Mental model</span></div>
+<div class="can-now-track-step is-current"><span class="n">2</span><span class="l">GitHub</span></div>
+<div class="can-now-track-step"><span class="n">3</span><span class="l">Collab · worktrees</span></div>
+<div class="can-now-track-step"><span class="n">4</span><span class="l">Lab · CI · AI</span></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+         BREAK 1 — after GitHub remotes
+    ══════════════════════════════════════════════════════ -->
+<section data-background-color="#151616">
+<div class="slide-inner">
+<div style="max-width: 720px">
+<span class="eyebrow" style="color: var(--color-primary)">~7 minutes</span>
+<h1 style="
+                  color: #fff;
+                  font-size: 64px;
+                  margin: 12px 0 0;
+                  line-height: 1.05;
+                  letter-spacing: -0.03em;
+                ">
+                Break.
+              </h1>
+<div class="divider"></div>
+<p style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 18px;
+                  line-height: 1.5;
+                  max-width: 480px;
+                  margin: 0;
+                ">
+                Stretch, grab water, ask anything that came up so far.
+              </p>
+<div class="chips-row" style="margin-top: 28px">
+<span class="chip" style="
+                    background: rgba(255, 255, 255, 0.08);
+                    border-color: rgba(255, 255, 255, 0.15);
+                    color: #fff;
+                  ">Break 1 of 2</span>
+<span class="chip" style="
+                    background: rgba(94, 149, 255, 0.15);
+                    border-color: rgba(94, 149, 255, 0.3);
+                    color: var(--color-primary);
+                  ">Next: Branches · PRs · conflicts</span>
+</div>
+</div>
+</div>
+</section>
